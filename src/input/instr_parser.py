@@ -38,12 +38,12 @@ class InstrParser:
 
     def _parse(self, args: list[str]) -> Namespace | ArgumentError:
         try:
-            parsed = self.parser_tree.parser.parse_args(args)
+            result = self.parser_tree.parser.parse_args(args)
         except ArgumentError:
             try:
                 with parser_utils.without_required(self.parser_tree.parser) as parser:
-                    parsed = parser.parse_args(args)
+                    result = parser.parse_args(args)
             except ArgumentError as ae:
-                parsed = ae
-        return parsed
+                result = ae
+        return result
 
