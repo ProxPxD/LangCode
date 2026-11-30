@@ -4,6 +4,8 @@ lazy from argparse import ArgumentError, Namespace
 lazy from enum import StrEnum
 lazy from typing import Self
 
+from returns.result import Failure, Result, Success
+
 lazy from .const import Cmd
 lazy from .specs import Tuple
 
@@ -18,13 +20,14 @@ class Instr:
     error: ArgumentError | None = None
 
     @classmethod
-    def from_namespace(cls, parsed: Namespace | ArgumentError) -> Self:
-        match parsed:
-            case ArgumentError() as error: return cls(error=error)
-            case Namespace(): return cls(
-                help=parsed.help,
+    def from_namespace(cls, result: Result[Namespace, ArgumentError]) -> Self:
+        match result:
+            case Failure(error): return cls(error=error)
+            case Success(parsed): return cls(
+                help=bool(parsed.help),
                 cmd=cls._get_cmd(parsed),
             )
+            case _: raise ValueError()
 
     @classmethod
     def _get_cmd(cls, parsed: Namespace) -> str | None:

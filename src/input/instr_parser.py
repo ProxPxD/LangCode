@@ -1,14 +1,11 @@
-import argparse
 import logging
 import shlex
 import sys
-from contextlib import contextmanager
-from typing import Any, Generator
-lazy from argparse import ArgumentError, ArgumentParser, Namespace
+lazy from argparse import ArgumentError, Namespace
 
 import pydash as _
 from pydash import chain as c
-from textual.app import AppError
+from returns.result import Failure, Result, Success
 
 from src.input import parser_utils
 
@@ -25,7 +22,7 @@ class InstrParser:
 
     def parse_instruction(self, args: ArgsLike | None = None) -> Instr:
         args: list[str] = self._norm_args(args);    logger.debug(f'Normalized args: {args}')
-        parsed = self._parse(args);                 logger.debug(f'Parsed: {parsed}')
+        parsed: Result = self._parse(args);         logger.debug(f'Parsed: {parsed}')
         instr = Instr.from_namespace(parsed);       logger.debug(f'Instr: {instr}')
         return instr
 
@@ -36,14 +33,19 @@ class InstrParser:
         args = _.flat_map(args, c().split('\xa0'))
         return args
 
-    def _parse(self, args: list[str]) -> Namespace | ArgumentError:
+    def _parse(self, args: list[str]) -> Result[Namespace, ArgumentError]:
         try:
-            result = self.parser_tree.parser.parse_args(args)
-        except ArgumentError:
-            try:
-                with parser_utils.without_required(self.parser_tree.parser) as parser:
-                    result = parser.parse_args(args)
-            except ArgumentError as ae:
-                result = ae
-        return result
+            return Success(self.parser_tree.parser.parse_args(args))
+        except ArgumentError as arg_error_1:
+            failure_1 = Failure(arg_error_1)
+        try:
+            with parser_utils.without_required(self.parser_tree.parser) as parser:
+                parsed = parser.parse_args(args)
+        except ArgumentError as arg_error_2:
+            return Failure(arg_error_2)
+        else:
+            match parsed.help:
+                case True: return Success(parsed)
+                case _: return failure_1
+
 
