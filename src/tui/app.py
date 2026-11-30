@@ -5,7 +5,7 @@ from textual.containers import Horizontal
 from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 
-from src.input.input_processor import InputProcessor
+from src.input.instr_parser import InstrParser
 from src.tui import css
 from src.tui.executor_protocol import InputHandler
 
@@ -24,7 +24,7 @@ class Tui(App):
     ]
 
     def __init__(self,
-            input_processor: InputProcessor,
+            input_processor: InstrParser,
             input_handler: InputHandler,
         ) -> None:
         super().__init__()

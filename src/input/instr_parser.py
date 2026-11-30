@@ -13,21 +13,21 @@ from textual.app import AppError
 from src.input import parser_utils
 
 from .parser_builder import ParserBuilder, ParserTree
-lazy from .instruction import Instruction
+lazy from .instr import Instr
 
 type ArgsLike = list[str] | str
 
 logger = logging.getLogger(__name__)
 
-class InputProcessor:
+class InstrParser:
     def __init__(self, *, is_tui: bool) -> None:
         self.parser_tree: ParserTree = ParserBuilder.build(is_tui=is_tui)
 
-    def process(self, args: ArgsLike | None = None) -> Instruction:
-        args: list[str] = self._norm_args(args);            logger.debug(f'Normalized args: {args}')
-        parsed = self._parse(args);                         logger.debug(f'Parsed: {parsed}')
-        input_data = Instruction.from_namespace(parsed);    logger.debug(f'InputData: {input_data}')
-        return input_data
+    def parse_instruction(self, args: ArgsLike | None = None) -> Instr:
+        args: list[str] = self._norm_args(args);    logger.debug(f'Normalized args: {args}')
+        parsed = self._parse(args);                 logger.debug(f'Parsed: {parsed}')
+        instr = Instr.from_namespace(parsed);       logger.debug(f'Instr: {instr}')
+        return instr
 
     @classmethod
     def _norm_args(cls, args: ArgsLike | None) -> list[str]:

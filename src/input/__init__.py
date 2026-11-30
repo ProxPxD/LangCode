@@ -1,3 +1,3 @@
-from .input_processor import InputProcessor
-from .input_processor import ArgsLike
-from .instruction import Instruction
+from .instr_parser import InstrParser
+from .instr_parser import ArgsLike
+from .instr import Instr
