@@ -13,7 +13,7 @@ from textual.app import AppError
 from src.input import parser_utils
 
 from .parser_builder import ParserBuilder, ParserTree
-lazy from .input_data import InputData
+lazy from .instruction import Instruction
 
 type ArgsLike = list[str] | str
 
@@ -23,10 +23,10 @@ class InputProcessor:
     def __init__(self, *, is_tui: bool) -> None:
         self.parser_tree: ParserTree = ParserBuilder.build(is_tui=is_tui)
 
-    def process(self, args: ArgsLike | None = None) -> InputData:
+    def process(self, args: ArgsLike | None = None) -> Instruction:
         args: list[str] = self._norm_args(args);            logger.debug(f'Normalized args: {args}')
         parsed = self._parse(args);                         logger.debug(f'Parsed: {parsed}')
-        input_data = InputData.from_namespace(parsed);      logger.debug(f'InputData: {input_data}')
+        input_data = Instruction.from_namespace(parsed);    logger.debug(f'InputData: {input_data}')
         return input_data
 
     @classmethod

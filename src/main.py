@@ -2,14 +2,14 @@ import logging
 import sys
 
 from src.log_conf import configure_logging
-lazy from src.app_manager import AppManager
+lazy from src.app_mgr import AppMgr
 
 
 def main() -> None:
     configure_logging()
     logger = logging.getLogger(__name__)
     try:
-        app_manager = AppManager()
+        app_manager = AppMgr()
         app_manager.run()
     except Exception as e:
         logger.debug(f'Exiting app: {e}')

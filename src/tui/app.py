@@ -5,6 +5,7 @@ from textual.containers import Horizontal
 from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 
+from src.input.input_processor import InputProcessor
 from src.tui import css
 from src.tui.executor_protocol import InputHandler
 
@@ -22,8 +23,12 @@ class Tui(App):
         ("ctrl+c", "quit", "Quit"),
     ]
 
-    def __init__(self, input_handler: InputHandler) -> None:
+    def __init__(self,
+            input_processor: InputProcessor,
+            input_handler: InputHandler,
+        ) -> None:
         super().__init__()
+        self._input_processor = input_processor
         self._input_handler = input_handler
 
     def compose(self) -> ComposeResult:
@@ -62,7 +67,5 @@ class Tui(App):
             self.terminal.clear()
         elif command == "exit":
             self.exit()
-        else:
-            self.terminal.print(f"[yellow]Unknown command:[/] {command}")
         logger.debug(f'Finished handling: {command}')
 

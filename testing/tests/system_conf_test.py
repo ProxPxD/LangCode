@@ -11,7 +11,7 @@ from src.logic.blocks.node import N
 from src.logic.conf.schema.top import Conf
 from src.logic.consts.db import rdf_dev_log
 from src.logic.consts.keywords import IS, STRUCTANT, SUB, EX
-from src.app_manager import AppManager
+from src.app_mgr import AppMgr
 from testing.core import TCG
 import pydash as _
 
@@ -132,7 +132,7 @@ def test(tc: Tc | TC):
     with open(TEST_CONF, 'w') as f:
         yaml.dump(tc.conf.model_dump(), f, default_flow_style=False, allow_unicode=True)
 
-    lcm = AppManager(log=rdf_dev_log)
+    lcm = AppMgr(log=rdf_dev_log)
     woman = N(name='woman')
     name = N(name='name')
     woman.name = name

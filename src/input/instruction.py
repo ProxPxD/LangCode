@@ -10,7 +10,7 @@ lazy from src.input.specs import Tuple
 loggger = logging.getLogger(__name__)
 
 @dataclass
-class InputData:
+class Instruction:
     help: bool = False
 
     cmd: Cmd | None = None

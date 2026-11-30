@@ -4,7 +4,7 @@ import sys
 from src.input import InputProcessor
 from src.input.const import Cmd
 lazy from src.executing import CmdExecutor, GeneralExecutor
-lazy from src.input.input_data import InputData
+lazy from src.input.instruction import Instruction
 lazy from src.loading import Loader, LoaderKind, LoaderProvider
 lazy from src.tui import Tui
 
@@ -26,7 +26,7 @@ lazy from src.tui import Tui
 logger = logging.getLogger(__name__)
 
 
-class AppManager:
+class AppMgr:
     def __init__(self, *, log = None) -> None:
         self.input_processor = InputProcessor(is_tui=False)
         self._executor: GeneralExecutor | None = None
@@ -60,11 +60,11 @@ class AppManager:
         return self._loader  # pyright: ignore[reportReturnType]  # TODO: remove when support starts or LS is changed
 
     def run(self) -> None:
-        input_data: InputData = self.input_processor.process()  # TODO: add a proper application context
-        match input_data.cmd:
+        instr: Instruction = self.input_processor.process()  # TODO: add a proper application context
+        match instr.cmd:
             case Cmd.TUI:
                 logger.debug('Starting TUI')
                 self.tui.run()
-            case Cmd(): print(self.executor.handle(input_data), file=sys.stdout)
-            case None if input_data.error: print(input_data.error.message, file=sys.stdout)
-            case _: raise ValueError(f'Unrecognized command: {input_data.cmd}')
+            case Cmd(): print(self.executor.handle(instr), file=sys.stdout)
+            case None if instr.error: print(instr.error.message, file=sys.stdout)
+            case _: raise ValueError(f'Unrecognized command: {instr.cmd}')
