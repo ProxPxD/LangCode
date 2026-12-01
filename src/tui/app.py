@@ -1,4 +1,5 @@
 import logging
+from argparse import ArgumentError
 
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
@@ -42,34 +43,22 @@ class Tui(App):
         self.query_one(f'#{WidgetID.CMD_INPUT}', Input).focus()
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
-        logger.debug(f'Event submitted: {event}')
         command = event.value.strip()
         event.input.value = ''
-
         if not command:
             return
 
         logger.debug(f'Input submitted: {command}')
         instr: Instr = self.processor.parse_instr(command)
-        output: RenderableType = self.processor.format(instr)
-        match instr, output:
-            case Instr(help=True), _: self.terminal.print(output)
-            case Instr(cmd=Cmd.CLEAR), _: self.terminal.clear()
-            case Instr(cmd=Cmd.EXIT), _: self.exit()
-            case _: raise NotImplementedError
-        logger.debug(f'Finished handling: {command}')
+        output: RenderableType | None = self.processor.format_save(instr)
+        try:
+            match instr, output:
+                case Instr(help=True), _: self.terminal.print(output)
+                case Instr(cmd=Cmd.CLEAR), _: self.terminal.clear()
+                case Instr(cmd=Cmd.EXIT), _: self.exit()
+                case Instr(error=ArgumentError() as error), _: self.terminal.print(error.message)
+                case _: raise NotImplementedError
+        finally:
+            logger.debug(f'Finished handling: {command}')
 
-        if bool(output):
-            self.terminal.print(output)
-
-        # TODO: remove
-        logger.debug(f'Handling {command}')
-        if command == "help":
-            self.terminal.print("Available commands: help, status, clear, exit")
-        elif command == "status":
-            self.terminal.print("Application is running.")
-        elif command == "clear":
-            self.terminal.clear()
-        elif command == "exit":
-            self.exit()
 

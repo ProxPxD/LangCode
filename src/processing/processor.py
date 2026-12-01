@@ -38,6 +38,12 @@ class Processor:
     def format(self, to_format: Formattable) -> RenderableType:
         return self.formatter.format(to_format)
 
+    def format_save(self, to_format: Formattable) -> RenderableType | None:
+        try:
+            return self.format(to_format)
+        except NotImplementedError:
+            return None
+
     def process(self, data: Evaluable) -> RenderableType:
         instr = self._ensure_instr(data)
         item: Instr | Evaled | RenderableType = instr

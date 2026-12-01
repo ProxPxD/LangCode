@@ -25,15 +25,17 @@ class Instr:
             case Failure(error): return cls(error=error)
             case Success(parsed): return cls(
                 help=bool(parsed.help),
-                cmd=cls._get_cmd(parsed),
+                cmd=cls._take_cmd(parsed),
             )
             case _: raise ValueError()
 
     @classmethod
-    def _get_cmd(cls, parsed: Namespace) -> str | None:
-        if not parsed.cmd and parsed.help:
-            return None
-        return parsed.cmd or Cmd.TUI
+    def _take_cmd(cls, parsed: Namespace) -> Cmd | None:
+        match parsed.cmd:
+            case None if parsed.help: return None
+            case None: return Cmd.TUI
+            case str(): return Cmd(parsed.cmd).to_standard()
+            case _: raise ValueError(f'Unexpected cmd found: {parsed.cmd}')
 
     @property
     def cmds(self) -> Tuple[StrEnum | None]:
