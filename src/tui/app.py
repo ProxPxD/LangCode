@@ -1,6 +1,7 @@
 import logging
 from argparse import ArgumentError
 
+from textual import on
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
 from textual.widgets import Input
@@ -42,13 +43,17 @@ class Tui(App):
         self.terminal: Terminal = self.query_one(f'#{WidgetID.TERMINAL}', Terminal)
         self.query_one(f'#{WidgetID.CMD_INPUT}', Input).focus()
 
+    @on(Input.Changed)
+    def handle_input_changed(self, event: Input.Changed) -> None:
+        logger.debug(f'Key pressed: {event}')
+
     def on_input_submitted(self, event: Input.Submitted) -> None:
         command = event.value.strip()
         event.input.value = ''
         if not command:
             return
 
-        logger.debug(f'Input submitted: {command}')
+        logger.debug(f'Command submitted: {command}')
         instr: Instr = self.processor.parse_instr(command)
         output: RenderableType | None = self.processor.format_save(instr)
         try:

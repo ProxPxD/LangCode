@@ -1,5 +1,3 @@
-from typing import Text
-
 from textual import events
 from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
