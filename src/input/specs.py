@@ -46,7 +46,7 @@ class ParserSpec:
 
     def __post_init__(self) -> None:
         disable_for = {self.disable_for} if isinstance(self.disable_for, ParserMode) else self.disable_for
-        self.__setattr__('disable_for', frozenset(disable_for))
+        object.__setattr__(self, 'disable_for', frozenset(disable_for))
 
 HELP = ArgSpec(('--help', '-h'), action='store_true', dest='help')
 

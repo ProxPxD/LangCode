@@ -68,7 +68,7 @@ class ParserBuilder:
         for sub_spec in spec.subs:
             if cls._parser_mode in sub_spec.disable_for:
                 continue
-            subparser_kwargs = cls._norm_kwargs(asdict(sub_spec), drop={'args', 'subs_kwargs', 'subs', 'disable_for_tui',
+            subparser_kwargs = cls._norm_kwargs(asdict(sub_spec), drop={'args', 'subs_kwargs', 'subs', 'disable_for',
             'add_help'
             })
             subparser: ArgumentParser = subs.add_parser(
