@@ -24,9 +24,7 @@ class Tui(App):
         ("ctrl+c", "quit", "Quit"),
     ]
 
-    def __init__(self,
-            processor: Processor,
-        ) -> None:
+    def __init__(self, processor: Processor) -> None:
         super().__init__()
         self.processor = processor
 
