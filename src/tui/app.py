@@ -1,16 +1,14 @@
 import logging
 
-from rich.console import RenderableType
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
 from textual.widgets import Input
 from textual_widgets import VerticalSplitter
+lazy from rich.console import RenderableType
 
-from src.input.instr import Instr
-from src.input.instr_parser import InstrParser
-from src.processing.processor import Processor
+from src.processing import Processor
 from src.tui import css
-from src.tui.executor_protocol import InputHandler
+lazy from src.input import Instr
 
 from .const import WidgetClass, WidgetID
 from .display_panel import DisplayPanel
@@ -33,7 +31,7 @@ class Tui(App):
         self.processor = processor
 
     def compose(self) -> ComposeResult:
-        with Horizontal(id="main"):
+        with Horizontal(id='main'):
             yield ViewPanel()
             yield VerticalSplitter(classes=WidgetClass.SPLITTER)
             yield MainColumn()
