@@ -4,7 +4,7 @@ from argparse import ArgumentError
 lazy from rich.console import RenderableType
 lazy from rich.text import Text as RichText
 
-from src.app_logs.decorators import circumlog, prelog
+from src.applogs.decorators import circumlog, prelog
 lazy from src.design import formatting
 lazy from src.input import Instr, ParserTree
 

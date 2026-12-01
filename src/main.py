@@ -1,7 +1,7 @@
 import logging
 import sys
 
-from src.log_conf import configure_logging
+from src.applogs import configure_logging
 lazy from src.app_mgr import AppMgr
 
 

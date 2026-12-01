@@ -3,7 +3,7 @@ from typing import Any
 
 from rich.text import Text as RichText
 
-from src.app_logs.decorators import postlog
+from src.applogs.decorators import postlog
 lazy from src.design import formatting
 lazy from src.input import ArgsLike, Instr
 
