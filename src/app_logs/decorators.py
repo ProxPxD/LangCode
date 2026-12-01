@@ -1,0 +1,80 @@
+import logging
+from enum import StrEnum, auto
+from functools import wraps
+from inspect import signature
+lazy from collections.abc import Callable
+lazy from types import NoneType
+lazy from typing import Literal, overload
+
+type PreFormat[**P] = Callable[P, str]
+type PostFormat[R] = Callable[[R], str]
+type PreLog[**P] = str | PreFormat[P]
+type PostLog[R] = str | PostFormat[R]
+type AdLog = PreLog | PostLog
+
+
+class LogSide(StrEnum):
+    PRE = auto()
+    POST = auto()
+
+
+@overload
+def normalize_adlog(ad: str | AdLog | None, log_side: Literal[LogSide.PRE]) -> PreFormat | None: ...
+@overload
+def normalize_adlog(ad: str | AdLog | None, log_side: Literal[LogSide.POST]) -> PostFormat | None: ...
+
+def normalize_adlog(ad: str | AdLog | None, log_side: LogSide) -> AdLog | None:
+    match ad:
+        case _ if not isinstance(ad, (str, NoneType)):
+            return ad
+        case str() if log_side is LogSide.PRE:
+            return lambda *format_args, **format_kwargs: ad.format(*format_args, args=format_args, **format_kwargs)
+        case str() if log_side is LogSide.POST:
+            return lambda result: ad.format(result=result)
+        case _:
+            raise ValueError()
+
+
+def circumlog[**P, R](
+        logger: logging.Logger,
+        *fstrings,
+        pre: PreLog[P] | None = None,
+        post: PostLog[R] | None = None,
+    ) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    if len(fstrings) == 1:
+        raise ValueError('Use keyword arguments or dedicated decorators to specify post- or prelog')
+    pre, *_, post = fstrings
+
+    pre_format: PreFormat | None = normalize_adlog(pre, LogSide.PRE)
+    post_format: PostFormat | None = normalize_adlog(post, LogSide.POST)
+
+    def decorator(func: Callable[P, R]) -> Callable[P, R]
+        @wraps(func)
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            if pre_format:
+                sig = signature(func)
+                bound = sig.bind(*args, **kwargs, strict=False)
+                bound.apply_defaults()
+                message = pre_format(*args, **bound.arguments)
+                logger.debug(message)
+            result = func(*args, **kwargs)
+            if post_format:
+                message = post_format(result)
+                logger.debug(message)
+            return result
+        return wrapper
+    return decorator
+
+
+def prelog[**P, R](
+    logger: logging.Logger,
+    message: PreLog[P],
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    return circumlog(logger, pre=message)
+
+
+def postlog[**P, R](
+    logger: logging.Logger,
+    message: PostLog[R],
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    return circumlog(logger, post=message)

@@ -1,11 +1,14 @@
 import logging
 
+from rich.console import RenderableType
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
 from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 
+from src.input.instr import Instr
 from src.input.instr_parser import InstrParser
+from src.processing.processor import Processor
 from src.tui import css
 from src.tui.executor_protocol import InputHandler
 
@@ -24,12 +27,10 @@ class Tui(App):
     ]
 
     def __init__(self,
-            input_processor: InstrParser,
-            input_handler: InputHandler,
+            processor: Processor,
         ) -> None:
         super().__init__()
-        self._input_processor = input_processor
-        self._input_handler = input_handler
+        self.processor = processor
 
     def compose(self) -> ComposeResult:
         with Horizontal(id="main"):
@@ -45,14 +46,14 @@ class Tui(App):
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         command = event.value.strip()
-        event.input.value = ""
+        event.input.value = ''
 
         if not command:
             return
 
         logger.debug(f'Input submitted: {command}')
-        output = self._input_handler.handle(command)
-        logger.debug(f'output: {output}')
+        instr: Instr = self.processor.parse_instr(command)
+        formatted: RenderableType = self.processor.format(instr)
 
         if bool(output):
             self.terminal.print(output)

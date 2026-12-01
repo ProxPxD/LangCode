@@ -20,7 +20,7 @@ class InstrParser:
     def __init__(self, *, is_tui: bool) -> None:
         self.parser_tree: ParserTree = ParserBuilder.build(is_tui=is_tui)
 
-    def parse_instruction(self, args: ArgsLike | None = None) -> Instr:
+    def parse(self, args: ArgsLike | None = None) -> Instr:
         args: list[str] = self._norm_args(args);    logger.debug(f'Normalized args: {args}')
         parsed: Result = self._parse(args);         logger.debug(f'Parsed: {parsed}')
         instr = Instr.from_namespace(parsed);       logger.debug(f'Instr: {instr}')

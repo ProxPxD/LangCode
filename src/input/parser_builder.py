@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 from argparse import ArgumentParser
-from collections.abc import Collection
 from dataclasses import asdict, dataclass, field
+lazy from collections.abc import Collection, Iterable
+lazy from typing import Self
 
 import pydash as _
 
@@ -11,6 +14,13 @@ from . import specs
 class ParserTree:
     parser: ArgumentParser
     subparsers: dict[str, ParserTree] = field(default_factory=dict)
+
+    def search_for_parser(self, cmds: Iterable[str | None]) -> ParserTree:
+        curr = self
+        for cmd in filter(bool, cmds):
+            curr = curr.subparsers[cmd]
+        return curr
+
 
 
 class ParserBuilder:
