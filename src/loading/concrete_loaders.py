@@ -23,6 +23,7 @@ FILE_LOADERS = {
 class LoaderProvider:
     @classmethod
     def get_for(cls, *kinds: LoaderKind) -> Loader:
+        kinds: set
         if LoaderKind.ALL in kinds:
             kinds = set(LoaderKind) - {LoaderKind.ALL}
         kinds = set(kinds)
