@@ -24,11 +24,11 @@ class ParserTree:
 
 
 class ParserBuilder:
-    _is_tui: bool | None = None
+    _parser_mode: specs.ParserMode | None = None
 
     @classmethod
     def build(cls, spec: specs.ParserSpec = specs.CLI, *, is_tui: bool) -> ParserTree:
-        cls._is_tui = is_tui
+        cls._parser_mode = specs.ParserMode.TUI if is_tui else specs.ParserMode.CLI
         parser = ArgumentParser(
             prog='LangCode',
             description='Program for Coding Languages in',
@@ -37,7 +37,7 @@ class ParserBuilder:
             add_help=False,
         )
         parser_tree = cls._build_parser_tree(parser, spec)
-        cls._is_tui = None
+        cls._parser_mode = None
         return parser_tree
 
     @classmethod
@@ -66,7 +66,7 @@ class ParserBuilder:
         subs = parser.add_subparsers(**subparsers_kwargs, parser_class=ArgumentParser)
         subparsers: dict[str, ParserTree] = {}
         for sub_spec in spec.subs:
-            if cls._is_tui and sub_spec.disable_for_tui:
+            if cls._parser_mode in sub_spec.disable_for:
                 continue
             subparser_kwargs = cls._norm_kwargs(asdict(sub_spec), drop={'args', 'subs_kwargs', 'subs', 'disable_for_tui',
             'add_help'

@@ -6,6 +6,7 @@ from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 lazy from rich.console import RenderableType
 
+from src.input import Cmd
 from src.processing import Processor
 from src.tui import css
 lazy from src.input import Instr
@@ -41,6 +42,7 @@ class Tui(App):
         self.query_one(f'#{WidgetID.CMD_INPUT}', Input).focus()
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
+        logger.debug(f'Event submitted: {event}')
         command = event.value.strip()
         event.input.value = ''
 
@@ -49,7 +51,13 @@ class Tui(App):
 
         logger.debug(f'Input submitted: {command}')
         instr: Instr = self.processor.parse_instr(command)
-        formatted: RenderableType = self.processor.format(instr)
+        output: RenderableType = self.processor.format(instr)
+        match instr, output:
+            case Instr(help=True), _: self.terminal.print(output)
+            case Instr(cmd=Cmd.CLEAR), _: self.terminal.clear()
+            case Instr(cmd=Cmd.EXIT), _: self.exit()
+            case _: raise NotImplementedError
+        logger.debug(f'Finished handling: {command}')
 
         if bool(output):
             self.terminal.print(output)
@@ -64,5 +72,4 @@ class Tui(App):
             self.terminal.clear()
         elif command == "exit":
             self.exit()
-        logger.debug(f'Finished handling: {command}')
 

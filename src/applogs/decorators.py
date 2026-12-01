@@ -1,7 +1,7 @@
 import logging
 from enum import StrEnum, auto
 from functools import wraps
-from inspect import signature
+from inspect import Signature, signature
 lazy from collections.abc import Callable
 lazy from types import NoneType
 lazy from typing import Literal, overload
@@ -51,11 +51,11 @@ def circumlog[**P, R](
     post_format: PostFormat | None = normalize_adlog(post, LogSide.POST)
 
     def decorator(func: Callable[P, R]) -> Callable[P, R]:
-        sig = signature(func) if pre_format else None
+        sig: Signature | None = signature(func) if pre_format else None
         @wraps(func)
         def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
             if pre_format:
-                bound = sig.bind(*args, **kwargs, strict=False)  # pyright: ignore[reportOptionalMemberAccess]
+                bound = sig.bind(*args, **kwargs)  # pyright: ignore[reportOptionalMemberAccess]
                 bound.apply_defaults()
                 message = pre_format(*args, **bound.arguments)
                 logger.debug(message)

@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from enum import StrEnum, auto
+lazy from collections.abc import Callable, Sequence
+lazy from typing import Any
 
 from .const import Cmd
 
@@ -7,6 +9,10 @@ type Tuple[T] = tuple[T, ...]
 
 UNSET = sentinel('UNSET')
 
+
+class ParserMode(StrEnum):
+    TUI = auto()
+    CLI = auto()
 
 
 @dataclass(frozen=True)
@@ -26,6 +32,7 @@ class SubsKwargsSpec:
 @dataclass(frozen=True)
 class ParserSpec:
     name: str | None = None
+    aliases: Sequence[str] = field(default_factory=tuple)
     help: str | UNSET = UNSET
     exit_on_error: bool = False
     others: frozendict[str, Any] = field(default_factory=frozendict)
@@ -34,8 +41,12 @@ class ParserSpec:
     subs_kwargs: SubsKwargsSpec | None = None
     subs: Tuple[ParserSpec] = ()
 
-    disable_for_tui: bool = False
+    disable_for: frozenset[ParserMode] = field(default_factory=frozenset)
     add_help: bool = True
+
+    def __post_init__(self) -> None:
+        disable_for = {self.disable_for} if isinstance(self.disable_for, ParserMode) else self.disable_for
+        self.__setattr__('disable_for', frozenset(disable_for))
 
 HELP = ArgSpec(('--help', '-h'), action='store_true', dest='help')
 
@@ -47,7 +58,7 @@ CLI = ParserSpec(
     subs=(
         ParserSpec(
             name=Cmd.TUI,
-            disable_for_tui=True,
+            disable_for=ParserMode.TUI,
         ),
         ParserSpec(
             name=Cmd.LOAD,
@@ -55,6 +66,15 @@ CLI = ParserSpec(
                 ArgSpec('file', type=str),
             ),
         ),
+        ParserSpec(
+            name=Cmd.EXIT,
+            aliases=(Cmd.QUIT,),
+            disable_for=ParserMode.CLI
+        ),
+        ParserSpec(
+            name=Cmd.CLEAR,
+            disable_for=ParserMode.CLI
+        )
     ),
 )
 

@@ -2,8 +2,7 @@ import logging
 import sys
 
 from src.formatting.formatter import Formatter
-from src.input import InstrParser
-from src.input.const import Cmd
+from src.input import Cmd, InstrParser
 lazy from src.evaluating import InstrEvaler
 lazy from src.input.instr import Instr
 lazy from src.loading import Loader, LoaderKind, LoaderProvider
