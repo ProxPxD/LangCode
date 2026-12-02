@@ -3,7 +3,7 @@ import shlex
 import sys
 lazy from argparse import ArgumentError, Namespace
 
-from placeholder import _
+import pydash as _
 from pydash import chain as c
 from returns.result import Failure, Result, Success
 
