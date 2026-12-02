@@ -1,7 +1,9 @@
+import logging
 lazy from argparse import ArgumentParser
 
 from textual import events
 from textual.app import ComposeResult
+from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Input, RichLog, Static
 from textual_autocomplete import AutoComplete
@@ -12,6 +14,7 @@ from src.tui.argcomplete_provider import ArgFinder
 from .const import TextFormatting, TuiText, WidgetClass, WidgetID
 from .history import CmdHistory
 
+logger = logging.getLogger(__name__)
 
 class CmdLine(Horizontal):
     DEFAULT_CSS = f'''
@@ -31,8 +34,6 @@ class CmdLine(Horizontal):
         self.parser = parser
         self.arg_finder = ArgFinder(parser)
 
-        self.arg_finder.get_candidates('')
-
     def compose(self) -> ComposeResult:
         yield Static(TuiText.PROMPT, id=WidgetID.CMD_PROMPT)
         yield (text_input := Input(id=WidgetID.CMD_INPUT, compact=True))
@@ -43,6 +44,10 @@ class CmdLine(Horizontal):
 
 
 class Terminal(Vertical):
+    BINDINGS = [  # noqa: RUF012
+        Binding('tab', 'show_or_accept_completions', 'Show completions', priority=True),
+    ]
+
     DEFAULT_CSS = f'''
         #{WidgetID.CMD_LOG} {{
             border: none;
@@ -74,6 +79,14 @@ class Terminal(Vertical):
     def _on_mount(self, event: events.Mount) -> None:
         self.cmd_log = self.query_one(f'#{WidgetID.CMD_LOG}', RichLog)
         self.cmd_input = self.query_one(f'#{WidgetID.CMD_INPUT}', Input)
+        self.autocomplete = self.screen.query_one(AutoComplete)
+
+    def action_show_or_accept_completions(self) -> None:
+        signaler = self.cmd_input.message_signal
+        logger.debug(f'{signaler=}')
+        match self.autocomplete.display:
+            case True: signaler.publish(events.Key('tab', None))
+            case False: signaler.publish(Input.Changed(self, self.cmd_input.value or ' '))
 
     def on_resize(self, event: events.Resize) -> None:
         self.cmd_log.clear()
