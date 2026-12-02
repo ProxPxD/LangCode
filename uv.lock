@@ -33,6 +33,27 @@ wheels = [
 ]
 
 [[package]]
+name = "funcy"
+version = "2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/2c/c704bc76973088cb17b663a467aab7e2d46a999d647116db145daa2121ed/funcy-2.1.tar.gz", hash = "sha256:8979feb3de7120afd1d00e5a8eae810c1942e4bfbc91697151e9ee1e49f79284", size = 981169, upload-time = "2026-09-10T07:11:55.896Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8c/5b/02e0c095105b0c8a26f122d1ec312731008b914814d172dd3ee81e851642/funcy-2.1-py3-none-any.whl", hash = "sha256:290794186530c944f7e444d2e28b98f33a55685f2bfb9b7a61dac564decab8f8", size = 29313, upload-time = "2026-09-10T07:11:53.902Z" },
+]
+
+[[package]]
+name = "funcy-chain"
+version = "0.3.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "funcy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/f4/56d3ae9f174940a3d33f5761740b4613135134922f11b4555f1c3b7d9503/funcy_chain-0.3.1.tar.gz", hash = "sha256:b263356feb25206c21589741347b20304c54cd4eaaddfda21624f1fd996540e6", size = 15355, upload-time = "2025-05-24T20:29:22.632Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/44/8b/74fe7596e8b8f69a8c791f33237563e0115b32aa787e0672f15482222cbd/funcy_chain-0.3.1-py3-none-any.whl", hash = "sha256:b016104e2faa81deacab4e3924d960a068b980e008fe6d8ba2969f56060e9651", size = 8501, upload-time = "2025-05-24T20:29:19.958Z" },
+]
+
+[[package]]
 name = "iniconfig"
 version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -47,12 +68,15 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "argcomplete" },
+    { name = "funcy" },
+    { name = "funcy-chain" },
     { name = "pydash" },
     { name = "pyyaml" },
     { name = "returns" },
     { name = "textual" },
     { name = "textual-autocomplete" },
     { name = "textual-widgets" },
+    { name = "toolz" },
 ]
 
 [package.dev-dependencies]
@@ -68,12 +92,15 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "argcomplete", specifier = ">=3.8.0" },
+    { name = "funcy", specifier = ">=2.1" },
+    { name = "funcy-chain", specifier = ">=0.3.1" },
     { name = "pydash", specifier = ">=8.1.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "returns", specifier = ">=0.30.0" },
     { name = "textual", specifier = ">=8.2.8" },
     { name = "textual-autocomplete", specifier = ">=4.0.6" },
     { name = "textual-widgets", specifier = ">=0.32.2" },
+    { name = "toolz", specifier = ">=1.2.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -329,6 +356,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/6e/29/df2b1c780a4e0d6a47bd6e8ee60c6c0c7327722fe5a6f3b27ae2ccdfa7d7/textual_widgets-0.32.2.tar.gz", hash = "sha256:0d81f9f7f2bcbbb7debea15cde7099a995ce42d069116419de8f6b72d84a785e", size = 119452, upload-time = "2026-10-05T17:25:07.763Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9d/dc/ccd242ea638d0958cee9edd526462f5527559a170c1ea2be2ca9909ede67/textual_widgets-0.32.2-py3-none-any.whl", hash = "sha256:7d173a275fd2407b81f91dfc60f8495eaaa05086eb8b004c030d5b8bd3302093", size = 106634, upload-time = "2026-10-05T17:25:06.299Z" },
+]
+
+[[package]]
+name = "toolz"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/6f/ae20c212a07aa2d156c787383d8088a5e045ee39628661edb190c97e1659/toolz-1.2.0.tar.gz", hash = "sha256:9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490", size = 55442, upload-time = "2026-10-07T04:16:25.639Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/db/17/4c8beb6c8c4176c6bf143bfd7e1e4dd6719b00ced90738c7ac471b71c1df/toolz-1.2.0-py3-none-any.whl", hash = "sha256:890f820b1cb8152785aaf9386d8707770110809035800985ca65cb24ce1120ef", size = 60789, upload-time = "2026-10-07T04:16:24.173Z" },
 ]
 
 [[package]]
