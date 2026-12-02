@@ -27,6 +27,11 @@ class CmdLine(Horizontal):
             height: 1fr;
             width: 1fr;
         }}
+
+        {AutoComplete.__name__} > OptionList {{
+            width: 60;
+            max-height: 7;
+        }}
     '''
 
     def __init__(self, *, parser: ArgumentParser) -> None:
@@ -81,13 +86,17 @@ class Terminal(Vertical):
         self.cmd_input = self.query_one(f'#{WidgetID.CMD_INPUT}', Input)
         self.autocomplete = self.screen.query_one(AutoComplete)
 
+    def set_cmd_line(self, to_set: str) -> None:
+        self.cmd_input.value = to_set
+        self.cmd_input.cursor_position = len(self.cmd_input.value)
+
     def action_show_or_accept_completions(self) -> None:
         signaler = self.cmd_input.message_signal
-        logger.debug(f'{signaler=}')
         match self.autocomplete.display:
             case True: signaler.publish(events.Key('tab', None))
             case False:
-                self.cmd_input.value = self.cmd_input.value or ' '
+                if not self.cmd_input.value:
+                    self.set_cmd_line(' ')
                 signaler.publish(Input.Changed(self, self.cmd_input.value))
 
     def on_resize(self, event: events.Resize) -> None:
