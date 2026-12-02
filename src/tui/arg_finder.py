@@ -16,4 +16,4 @@ class ArgFinder:
         match source:
             case str(): text = source
             case TargetState(): text = source.text[:source.cursor_position]
-        return IC(count()).map(self._find(text)).takewhile(notnone).map(DropdownItem).value
+        return IC(count()).map(self._find(text)).takewhile(notnone).map(DropdownItem).reverse().value
