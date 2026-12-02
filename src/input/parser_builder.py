@@ -3,9 +3,11 @@ from __future__ import annotations
 from argparse import ArgumentParser
 from dataclasses import asdict, dataclass, field
 lazy from collections.abc import Collection, Iterable
+import sys
 lazy from typing import Self
 
 import pydash as _
+lazy import argcomplete
 
 from . import specs
 
@@ -20,7 +22,6 @@ class ParserTree:
         for cmd in filter(bool, cmds):
             curr = curr.subparsers[cmd]
         return curr
-
 
 
 class ParserBuilder:

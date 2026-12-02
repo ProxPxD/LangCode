@@ -1,3 +1,5 @@
+
+# PYTHON_ARGCOMPLETE_OK
 import logging
 import sys
 
@@ -14,6 +16,10 @@ def main() -> None:
     except Exception as e:
         logger.debug(f'Exiting app: {e}')
         raise
+    except BaseException as be:
+        logger.debug(f'Exiting app, Base Exception: {be}')
+        raise
+
 
 
 if __name__ == '__main__':

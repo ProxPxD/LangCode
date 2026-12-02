@@ -35,7 +35,7 @@ class Tui(App):
         with Horizontal(id='main'):
             yield ViewPanel()
             yield VerticalSplitter(classes=WidgetClass.SPLITTER)
-            yield MainColumn()
+            yield MainColumn(parser=self.processor.instr_parser.parser_tree.parser)
             yield VerticalSplitter(classes=WidgetClass.SPLITTER)
             yield DisplayPanel()
 

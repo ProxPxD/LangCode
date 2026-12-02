@@ -8,10 +8,12 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
+    "argcomplete>=3.8.0",
     "pydash>=8.1.0",
     "pyyaml>=6.0.3",
     "returns>=0.30.0",
     "textual>=8.2.8",
+    "textual-autocomplete>=4.0.6",
     "textual-widgets>=0.32.2",
 ]
 

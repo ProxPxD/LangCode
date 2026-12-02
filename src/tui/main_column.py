@@ -1,8 +1,13 @@
+lazy from argparse import ArgumentParser
+
 from textual import events
 from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Input, RichLog, Static
+from textual_autocomplete import AutoComplete
 from textual_widgets import HorizontalSplitter
+
+from src.tui.argcomplete_provider import ArgFinder
 
 from .const import TextFormatting, TuiText, WidgetClass, WidgetID
 from .history import CmdHistory
@@ -21,9 +26,20 @@ class CmdLine(Horizontal):
         }}
     '''
 
+    def __init__(self, *, parser: ArgumentParser) -> None:
+        super().__init__()
+        self.parser = parser
+        self.arg_finder = ArgFinder(parser)
+
+        self.arg_finder.get_candidates('')
+
     def compose(self) -> ComposeResult:
         yield Static(TuiText.PROMPT, id=WidgetID.CMD_PROMPT)
-        yield Input(id=WidgetID.CMD_INPUT, compact=True)
+        yield (text_input := Input(id=WidgetID.CMD_INPUT, compact=True))
+        yield AutoComplete(
+            text_input,
+            candidates=self.arg_finder.get_candidates,
+        )
 
 
 class Terminal(Vertical):
@@ -45,14 +61,15 @@ class Terminal(Vertical):
         }}
     '''
 
-    def __init__(self) -> None:
+    def __init__(self, *, parser: ArgumentParser) -> None:
         super().__init__(id=WidgetID.TERMINAL)
         self.cmd_history = CmdHistory()
         self.log_entries = []
+        self.parser = parser
 
     def compose(self) -> ComposeResult:
         yield RichLog(wrap=True, markup=True, id=WidgetID.CMD_LOG)
-        yield CmdLine()
+        yield CmdLine(parser=self.parser)
 
     def _on_mount(self, event: events.Mount) -> None:
         self.cmd_log = self.query_one(f'#{WidgetID.CMD_LOG}', RichLog)
@@ -120,14 +137,15 @@ class MainColumn(Vertical):
         }}
     '''
 
-    def __init__(self) -> None:
+    def __init__(self, *, parser: ArgumentParser) -> None:
         super().__init__(
             id=WidgetID.MAIN_COLUMN,
             classes=WidgetClass.COLUMN,
         )
+        self.terminal = Terminal(parser=parser)
 
     def compose(self) -> ComposeResult:
         yield Static(f'[{TextFormatting.TITLE}]{TuiText.MAIN}[/]', classes=WidgetClass.TITLE)
-        yield Terminal()
+        yield self.terminal
         yield HorizontalSplitter(classes=WidgetClass.SPLITTER)
         yield ContextPane()
