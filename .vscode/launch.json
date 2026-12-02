@@ -14,7 +14,8 @@
             ],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
-            "envFile": "${workspaceFolder}/.env"
+            "envFile": "${workspaceFolder}/.env",
+            "justMyCode": false
         },
         {
             "name": "LangCode",
@@ -27,6 +28,7 @@
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "envFile": "${workspaceFolder}/.env",
+            "justMyCode": false
         }
     ]
 }
