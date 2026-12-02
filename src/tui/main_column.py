@@ -86,7 +86,9 @@ class Terminal(Vertical):
         logger.debug(f'{signaler=}')
         match self.autocomplete.display:
             case True: signaler.publish(events.Key('tab', None))
-            case False: signaler.publish(Input.Changed(self, self.cmd_input.value or ' '))
+            case False:
+                self.cmd_input.value = self.cmd_input.value or ' '
+                signaler.publish(Input.Changed(self, self.cmd_input.value))
 
     def on_resize(self, event: events.Resize) -> None:
         self.cmd_log.clear()

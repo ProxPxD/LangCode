@@ -9,6 +9,7 @@ lazy from funcy_chain import IterChain as IC
 
 logger = logging.getLogger(__name__)
 
+
 class ArgFinder:
     def __init__(self, parser: ArgumentParser) -> None:
         self.finder = ExclusiveCompletionFinder(deepcopy(parser))
