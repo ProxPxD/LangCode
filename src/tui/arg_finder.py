@@ -1,4 +1,3 @@
-import logging
 from copy import deepcopy
 lazy from argparse import ArgumentParser
 
@@ -6,8 +5,6 @@ from argcomplete.finders import ExclusiveCompletionFinder
 from funcy import count, curry, notnone
 from textual_autocomplete import DropdownItem, TargetState
 lazy from funcy_chain import IterChain as IC
-
-logger = logging.getLogger(__name__)
 
 
 class ArgFinder:
