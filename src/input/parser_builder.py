@@ -3,11 +3,8 @@ from __future__ import annotations
 from argparse import ArgumentParser
 from dataclasses import asdict, dataclass, field
 lazy from collections.abc import Collection, Iterable
-import sys
-lazy from typing import Self
 
 import pydash as _
-lazy import argcomplete
 
 from . import specs
 
@@ -55,6 +52,7 @@ class ParserBuilder:
     @classmethod
     def _add_argument(cls, parser: ArgumentParser, arg: specs.ArgSpec) -> None:
         kwargs = dict(arg.others)
+
         flags = _.to_list(arg.flags, split_strings=False)
         kwargs = cls._norm_kwargs(asdict(arg), drop='flags')
         parser.add_argument(*flags, **kwargs)
@@ -94,5 +92,5 @@ class ParserBuilder:
         sub = parser.add_subparsers(dest='cmd', required=False)
         start_parser = sub.add_parser('start', help='Enter main loop')
         start_parser.add_argument('arg', type=str, action='store',)
-
         return parser
+

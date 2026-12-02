@@ -11,6 +11,7 @@ dependencies = [
     "argcomplete>=3.8.0",
     "funcy>=2.1",
     "funcy-chain>=0.3.1",
+    "placeholder>=1.6",
     "pydash>=8.1.0",
     "pyyaml>=6.0.3",
     "returns>=0.30.0",
@@ -32,6 +33,7 @@ bad-argument-type = "warn"
 
 [tool.basedpyright]
 baselineFile = ""
+allowedUntypedLibraries = ["funcy"]
 deprecateTypingAliases = false
 reportMissingTypeStubs = false
 reportUnknownVariableType = false
@@ -64,6 +66,7 @@ target-version = "py315"
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "funcy-typing>=2.3.0",
     "pyrefly>=1.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.5",

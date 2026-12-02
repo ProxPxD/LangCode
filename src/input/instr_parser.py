@@ -3,7 +3,7 @@ import shlex
 import sys
 lazy from argparse import ArgumentError, Namespace
 
-import pydash as _
+from placeholder import _
 from pydash import chain as c
 from returns.result import Failure, Result, Success
 
@@ -31,7 +31,7 @@ class InstrParser:
         args = _.default_to(args, sys.argv[1:])
         args = _.apply_if(args, shlex.split, _.is_string)
         args = _.flat_map(args, c().split('\xa0'))
-        return args
+        return args  # pyright: ignore[reportReturnType]
 
     def _parse(self, args: list[str]) -> Result[Namespace, ArgumentError]:
         try:
