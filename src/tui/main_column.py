@@ -50,7 +50,8 @@ class CmdLine(Horizontal):
 
 class Terminal(Vertical):
     BINDINGS = [  # noqa: RUF012
-        Binding('tab', 'show_or_accept_completions', 'Show completions', priority=True),
+        Binding('tab',   'show_or_accept_completions', 'Show completions',          priority=True),
+        Binding('enter', 'complete_and_submit_input',  'Complete and Submit Input', priority=True),
     ]
 
     DEFAULT_CSS = f'''
@@ -98,6 +99,13 @@ class Terminal(Vertical):
                 if not self.cmd_input.value:
                     self.set_cmd_line(' ')
                 signaler.publish(Input.Changed(self, self.cmd_input.value))
+
+    async def action_complete_and_submit_input(self) -> None:
+        if self.autocomplete.display:
+            signaler = self.cmd_input.message_signal
+            signaler.publish(events.Key('tab', None))
+            self.cmd_input.call_after_refresh(self.cmd_input.action_submit)
+        await self.cmd_input.action_submit()
 
     def on_resize(self, event: events.Resize) -> None:
         self.cmd_log.clear()
