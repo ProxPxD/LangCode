@@ -37,7 +37,6 @@ class CmdLine(Horizontal):
 
     def __init__(self, *, parser: ArgumentParser) -> None:
         super().__init__()
-        self.parser = parser
         self.arg_finder = ArgFinder(parser)
 
     def compose(self) -> ComposeResult:
