@@ -137,8 +137,7 @@ class Terminal(Vertical):
             event.stop()
 
     def _restore_command(self) -> None:
-        self.cmd_input.value = self.cmd_history.get_curr()
-        self.cmd_input.cursor_position = len(self.cmd_input.value)
+        self.set_cmd_line(self.cmd_history.get_curr())
 
 
 class ContextPane(Vertical):
