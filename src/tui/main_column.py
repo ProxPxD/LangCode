@@ -1,7 +1,6 @@
 import logging
 lazy from argparse import ArgumentParser
 
-from funcy import iffy
 from textual import events
 from textual.app import ComposeResult
 from textual.binding import Binding
