@@ -1,6 +1,7 @@
 import logging
 lazy from argparse import ArgumentParser
 
+from funcy import iffy
 from textual import events
 from textual.app import ComposeResult
 from textual.binding import Binding
@@ -101,11 +102,9 @@ class Terminal(Vertical):
                 signaler.publish(Input.Changed(self, self.cmd_input.value))
 
     async def action_complete_and_submit_input(self) -> None:
-        if self.autocomplete.display:
-            signaler = self.cmd_input.message_signal
-            signaler.publish(events.Key('tab', None))
-            self.cmd_input.call_after_refresh(self.cmd_input.action_submit)
-        await self.cmd_input.action_submit()
+        self.cmd_input.call_after_refresh(self.cmd_input.action_submit)
+        key: str = 'tab' if self.autocomplete.display else 'enter'
+        self.cmd_input.message_signal.publish(events.Key(key, None))
 
     def on_resize(self, event: events.Resize) -> None:
         self.cmd_log.clear()
