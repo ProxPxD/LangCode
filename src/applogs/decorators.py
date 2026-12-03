@@ -70,13 +70,13 @@ def circumlog[**P, R](
 
 def prelog[**P, R](
     logger: logging.Logger,
-    message: PreLog[P],
+    message: PreLog[P] = 'args={args}',
 ) -> Callable[[Callable[P, R]], Callable[P, R]]:
     return circumlog(logger, pre=message)
 
 
 def postlog[**P, R](
     logger: logging.Logger,
-    message: PostLog[R],
+    message: PostLog[R] = '{result}',
 ) -> Callable[[Callable[P, R]], Callable[P, R]]:
     return circumlog(logger, post=message)
