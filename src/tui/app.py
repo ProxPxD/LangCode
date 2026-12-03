@@ -24,7 +24,6 @@ class Tui(App):
     CSS = css.TUI_CSS
 
     BINDINGS = [  # noqa: RUF012
-        ('ctrl+c', 'quit', 'Quit'),
     ]
 
     def __init__(self, processor: Processor) -> None:
@@ -45,7 +44,7 @@ class Tui(App):
 
     @on(Input.Changed)
     def handle_input_changed(self, event: Input.Changed) -> None:
-        logger.debug(f'Key pressed: {event}')
+        logger.debug(f'Key pressed: input: "{event.value}"')
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         command = event.value.strip()
