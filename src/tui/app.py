@@ -24,7 +24,7 @@ class Tui(App):
     CSS = css.TUI_CSS
 
     BINDINGS = [  # noqa: RUF012
-        ("ctrl+c", "quit", "Quit"),
+        ('ctrl+c', 'quit', 'Quit'),
     ]
 
     def __init__(self, processor: Processor) -> None:
