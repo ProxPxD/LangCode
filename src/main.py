@@ -11,8 +11,8 @@ def main() -> None:
     configure_logging()
     logger = logging.getLogger(__name__)
     try:
-        app_manager = AppMgr()
-        app_manager.run()
+        app_mgr = AppMgr()
+        app_mgr.run()
     except Exception as e:
         logger.debug(f'Exiting app: {e}')
         raise
