@@ -20,11 +20,11 @@ class ArgFinder:
 
     def get_candidates(self, source: TargetState) -> list[DropdownItem]:
         text, pos = source.text, source.cursor_position
-        return self._get_candidates(text[:pos], pos)
+        return self._get_candidates(text, pos)
 
     @lru_cache(maxsize=1)
     def _get_candidates(self, text: str, pos: int) -> list[DropdownItem]:
-        completeds = IC(count()).map(self._complete(text)).takewhile(notnone)
+        completeds = IC(count()).map(self._complete(text[:pos])).takewhile(notnone)
         optionals, positionals = completeds.split(c().get(pos).starts_with('-')).value
         return C((positionals, optionals)).concat().map(DropdownItem).value
 
