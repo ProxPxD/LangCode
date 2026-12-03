@@ -76,11 +76,11 @@ class Terminal(Vertical):
         super().__init__(id=WidgetID.TERMINAL)
         self.cmd_history = CmdHistory()
         self.log_entries = []
-        self.parser = parser
+        self.cmd_line = CmdLine(parser=parser)
 
     def compose(self) -> ComposeResult:
         yield RichLog(wrap=True, markup=True, id=WidgetID.CMD_LOG)
-        yield CmdLine(parser=self.parser)
+        yield self.cmd_line
 
     def _on_mount(self, event: events.Mount) -> None:
         self.cmd_log = self.query_one(f'#{WidgetID.CMD_LOG}', RichLog)
