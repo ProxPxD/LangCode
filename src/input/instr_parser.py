@@ -7,7 +7,7 @@ import pydash as _
 from pydash import chain as c
 from returns.result import Failure, Result, Success
 
-from src.input import parser_utils
+from input import parser_utils
 
 from .parser_builder import ParserBuilder, ParserTree
 lazy from .instr import Instr

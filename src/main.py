@@ -3,12 +3,12 @@
 import logging
 import sys
 
-from src.applogs import configure_logging
-lazy from src.app_mgr import AppMgr
+from src.shared.logs import conf_logs
+lazy from src.app.app_mgr import AppMgr
 
 
 def main() -> None:
-    configure_logging()
+    conf_logs()
     logger = logging.getLogger(__name__)
     try:
         app_mgr = AppMgr()

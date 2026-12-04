@@ -9,8 +9,7 @@ from textual.widgets import Input, RichLog, Static
 from textual_autocomplete import AutoComplete
 from textual_widgets import HorizontalSplitter
 
-from src.tui.arg_finder import ArgFinder
-
+from .arg_finder import ArgFinder
 from .const import TextFormatting, TuiText, WidgetClass, WidgetID
 from .history import CmdHistory
 

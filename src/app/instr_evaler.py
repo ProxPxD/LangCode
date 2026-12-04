@@ -1,8 +1,8 @@
 import logging
 lazy from typing import Any
 
-from src.applogs.decorators import postlog
-lazy from src.input import ArgsLike, Instr
+from shared.logs import postlog
+lazy from input import ArgsLike, Instr
 
 type Evaluable = ArgsLike | Instr
 type Evaled = Any

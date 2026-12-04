@@ -3,8 +3,9 @@ lazy from pathlib import Path
 
 import pydash as _
 
-lazy from datatypes import DataType
-lazy from src.loading.loader_protocol import LoadFunc, PathLike
+lazy from shared.datatypes import DataType
+
+lazy from .loader_protocol import LoadFunc, PathLike
 
 
 class FileLoader:

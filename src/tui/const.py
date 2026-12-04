@@ -1,6 +1,6 @@
 from enum import StrEnum, auto
 
-from src.utils.enums import IKebabCaseStrEnum
+from shared.enums import IKebabCaseStrEnum
 
 
 class WidgetClass(IKebabCaseStrEnum):

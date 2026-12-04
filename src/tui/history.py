@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+lazy from collections.abc import Iterator
 
 import pydash as _
 from textual import events

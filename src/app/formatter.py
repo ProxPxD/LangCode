@@ -1,12 +1,12 @@
 import logging
-from argparse import ArgumentError
+lazy from argparse import ArgumentError
 
+lazy import formattings
 lazy from rich.console import RenderableType
 lazy from rich.text import Text as RichText
 
-from src.applogs.decorators import circumlog, prelog
-lazy from src.design import formatting
-lazy from src.input import Instr, ParserTree
+from shared.logs import circumlog, prelog
+lazy from input import Instr, ParserTree
 
 type Formattable = Instr
 
@@ -32,5 +32,5 @@ class Formatter:
         assert type(instr.error) is ArgumentError
 
         main, descr = instr.error.message.split(': ', 1)
-        return RichText.from_markup(f'[{formatting.Output.MAIN_ISSUE}]{main}[/]: {descr}')
+        return RichText.from_markup(f'[{formattings.Output.MAIN_ISSUE}]{main}[/]: {descr}')
 

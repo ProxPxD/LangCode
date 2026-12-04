@@ -1,28 +1,14 @@
 import logging
 import sys
 
-from src.formatting.formatter import Formatter
-from src.input import Cmd, InstrParser
-lazy from src.evaluating import InstrEvaler
-lazy from src.input.instr import Instr
-lazy from src.loading import Loader, LoaderKind, LoaderProvider
-lazy from src.processing.processor import Processor
-lazy from src.tui import Tui
+from input import Cmd, InstrParser
+lazy from conf.loading import Loader, LoaderKind, LoaderProvider
+lazy from input.instr import Instr
+lazy from tui import Tui
 
-# from cli.outer_cli import Modes, OuterCLI
-# from context.context import Context
-# from logic.conf.fcn import FCN
-# from logic.db import GDM, LoginData
-# from logic.sci import SCI
-# from loop_mging.input_mgr import InputMgr
-        # ...
-        # self.outer_cli = OuterCLI()
-        # self.input_mgr = InputMgr()
-        # self.gdm: GDM = GDM(log)
-        # self.fcn = FCN()
-        # self.sci: SCI = SCI()
-        # self.context = Context()
-
+from .formatter import Formatter
+lazy from .instr_evaler import InstrEvaler
+lazy from .processor import Processor
 
 logger = logging.getLogger(__name__)
 

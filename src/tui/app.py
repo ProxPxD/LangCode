@@ -1,6 +1,7 @@
 import logging
 from argparse import ArgumentError
 
+import css
 from textual import on
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
@@ -8,10 +9,9 @@ from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 lazy from rich.console import RenderableType
 
-from src.input import Cmd
-from src.processing import Processor
-from src.tui import css
-lazy from src.input import Instr
+from app.processor import Processor
+from input import Cmd
+lazy from input import Instr
 
 from .const import WidgetClass, WidgetID
 from .display_panel import DisplayPanel

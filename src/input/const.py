@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from enum import auto
 
-from src.utils.enums import IKebabCaseStrEnum
+from shared.enums import IKebabCaseStrEnum
 
 
 class Cmd(IKebabCaseStrEnum):
