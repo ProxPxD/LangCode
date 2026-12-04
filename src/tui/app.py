@@ -1,7 +1,6 @@
 import logging
 from argparse import ArgumentError
 
-import css
 from textual import on
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
@@ -13,6 +12,7 @@ from app.processor import Processor
 from input import Cmd
 lazy from input import Instr
 
+from . import css
 from .const import WidgetClass, WidgetID
 from .display_panel import DisplayPanel
 from .main_column import MainColumn, Terminal
