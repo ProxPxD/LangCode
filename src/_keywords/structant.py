@@ -1,4 +1,4 @@
-from src.keywords.keyword import Keyword
+from src._keywords.keyword import Keyword
 
 SOURCE = Keyword('source', 'src')
 TARGET = Keyword('target', 'trg')

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from src.logic.blocks.node import N
-from src.logic.conf.schema.structant import Structant as StructantConf
-from src.logic.db import GDM
+from src._logic.blocks.node import N
+from src._logic.conf.schema.structant import Structant as StructantConf
+from src._logic.db import GDM
 
 
 class Structant:

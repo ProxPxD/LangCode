@@ -6,8 +6,8 @@ from typing import Any, Optional
 from pydantic import RootModel, BaseModel, Field, AliasChoices
 from pydantic import model_validator
 
-from src.logic.conf.schema.utils import Alphanumeric, ConfType
-from src.logic.consts.keywords import *
+from src._logic.conf.schema.utils import Alphanumeric, ConfType
+from src._logic.consts.keywords import *
 
 
 class Source(RootModel[dict[str, Any]]):

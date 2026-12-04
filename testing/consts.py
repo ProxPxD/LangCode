@@ -1,4 +1,4 @@
-import src.logic.consts as consts
+import src._logic.consts as consts
 
 KEEP_GRAPH_FLAG = '--keep-graph'
 KEEP_GRAPH_OPT = KEEP_GRAPH_FLAG.lstrip('-').replace('-', '_')

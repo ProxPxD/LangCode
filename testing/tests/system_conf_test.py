@@ -7,10 +7,10 @@ import pytest
 import yaml
 from _pytest.outcomes import fail
 
-from src.logic.blocks.node import N
-from src.logic.conf.schema.top import Conf
-from src.logic.consts.db import rdf_dev_log
-from src.logic.consts.keywords import IS, STRUCTANT, SUB, EX
+from src._logic.blocks.node import N
+from src._logic.conf.schema.top import Conf
+from src._logic.consts.db import rdf_dev_log
+from src._logic.consts.keywords import IS, STRUCTANT, SUB, EX
 from src.app_mgr import AppMgr
 from testing.core import TCG
 import pydash as _

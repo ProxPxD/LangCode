@@ -1,4 +1,4 @@
-from src.logic.conf.ici import ICI
+from src._logic.conf.ici import ICI
 
 
 class FCN:

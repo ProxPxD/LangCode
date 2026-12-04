@@ -9,8 +9,8 @@ from box import Box
 from ordered_set import OrderedSet
 from rdflib import XSD
 
-from src.logic.consts.db import URI_PREFIX
-from src.logic.db import GDM
+from src._logic.consts.db import URI_PREFIX
+from src._logic.db import GDM
 
 RDFType = str | float | int | bool
 

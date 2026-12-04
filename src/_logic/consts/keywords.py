@@ -3,7 +3,7 @@ from collections.abc import Sequence
 import pydash as _
 from pydash import chain as c
 
-from src.logic.conf.types import YamlType, SimpleYamlType
+from src._logic.conf.types import YamlType, SimpleYamlType
 
 ALT_KWS = (
     # Top level

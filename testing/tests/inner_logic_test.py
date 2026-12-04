@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from src.logic.blocks.node import N
+from src._logic.blocks.node import N
 from testing.core import TCG
 
 
@@ -32,7 +32,7 @@ def test(tc: Tc | TC):
 
     main_param = N(name='main_param', name_='main_param', be=param_feature)
     second_param = N(name='second_param', name_='second_param', default='s')
-    
+
     source = N(name='source', param=(main_param, second_param))
     target = N(name='target')
     struct = N(name='struct', be=(struct_kind, struct_feature), src=source, trg=target)

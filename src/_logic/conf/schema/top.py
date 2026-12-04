@@ -5,10 +5,10 @@ import yaml
 from pydantic import BaseModel, Field, model_validator, RootModel, field_validator
 from pydash import curry
 
-from src.logic.conf.schema.general import General
-from src.logic.conf.schema.structant import Structant
-from src.logic.conf.schema.utils import Alphanumeric, ConfType
-from src.logic.consts.keywords import *
+from src._logic.conf.schema.general import General
+from src._logic.conf.schema.structant import Structant
+from src._logic.conf.schema.utils import Alphanumeric, ConfType
+from src._logic.consts.keywords import *
 
 
 # # Config Validation Schema

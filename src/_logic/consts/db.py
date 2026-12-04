@@ -1,6 +1,6 @@
 import os
 
-from src.logic.db import LoginData
+from src._logic.db import LoginData
 
 neo4j_log = LoginData(
     uri='bolt://localhost',

@@ -5,8 +5,8 @@ from time import sleep
 import pytest
 from _pytest.fixtures import FixtureRequest
 
-from src.logic.blocks.node import N
-from src.logic.db import GDM
+from src._logic.blocks.node import N
+from src._logic.db import GDM
 from testing.consts import KEEP_GRAPH_FLAG, URI_PREFIX, KEEP_GRAPH_OPT
 
 
