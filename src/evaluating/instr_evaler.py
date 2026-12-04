@@ -1,10 +1,7 @@
 import logging
-from typing import Any
-
-from rich.text import Text as RichText
+lazy from typing import Any
 
 from src.applogs.decorators import postlog
-lazy from src.design import formatting
 lazy from src.input import ArgsLike, Instr
 
 type Evaluable = ArgsLike | Instr
@@ -18,7 +15,4 @@ class InstrEvaler:
 
     @postlog(logger, 'Evaled: {result}')
     def eval(self, instr: Instr) -> Evaled:
-        if instr.error:
-            main, descr = instr.error.message.split(': ', 1)
-            return RichText.from_markup(f'[{formatting.Output.MAIN_ISSUE}]{main}[/]: {descr}')
         return NotImplemented
