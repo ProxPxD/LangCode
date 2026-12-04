@@ -3,8 +3,8 @@
 import logging
 import sys
 
-from src.shared.logs import conf_logs
-lazy from src.app.app_mgr import AppMgr
+from shared.logs import conf_logs
+lazy from app.app_mgr import AppMgr
 
 
 def main() -> None:

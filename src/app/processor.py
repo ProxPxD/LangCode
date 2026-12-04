@@ -2,10 +2,11 @@ from typing import Any
 
 from rich.console import RenderableType
 
-lazy from src.evaluating import Evaled, Evaluable, InstrEvaler
-lazy from src.formatting.formatter import Formattable, Formatter
-lazy from src.input.instr import Instr
-lazy from src.input.instr_parser import ArgsLike, InstrParser
+lazy from input.instr import Instr
+lazy from input.instr_parser import ArgsLike, InstrParser
+
+lazy from .formatter import Formattable, Formatter
+lazy from .instr_evaler import Evaled, Evaluable, InstrEvaler
 
 
 class Processor:
