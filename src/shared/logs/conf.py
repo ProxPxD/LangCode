@@ -6,7 +6,7 @@ from pathlib import Path
 FORMAT = '%(asctime)s [%(levelname)s] %(name)s: %(message)s'
 LOG_DIR = Path.home() / '.local/state/langcode/logs'
 
-def configure_logging() -> None:
+def conf_logs() -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     handlers = [
         RotatingFileHandler(

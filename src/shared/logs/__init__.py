@@ -1,2 +1,2 @@
 from .decorators import circumlog, postlog, prelog
-from .log_conf import configure_logging
+from .conf import conf_logs
