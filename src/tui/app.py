@@ -54,7 +54,7 @@ class Tui(App):
 
         logger.debug(f'Command submitted: {command}')
         instr: Instr = self.processor.parse_instr(command)
-        output: RenderableType | None = self.processor.format_save(instr)
+        output: RenderableType | None = self.processor.save_format(instr)
         try:
             match instr:
                 case Instr(help=True): self.terminal.print(output)
