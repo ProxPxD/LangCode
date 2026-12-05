@@ -1,25 +1,28 @@
 import re
-from dataclasses import astuple, dataclass, field
 lazy from collections.abc import Iterator
-lazy from typing import Self
+lazy from typing import Annotated, Self
+lazy from urllib.parse import urlsplit
+
+from pydantic import BaseModel, BeforeValidator, SecretStr, ValidationError
+from pydantic.fields import Field
+lazy from slugify import slugify
 
 uri_pattern: re.Pattern = re.compile(r'(?P<protocol>[^:]+)://(?P<host>[^:]+):(?P<port>\d{1,5})')
 
 
-@dataclass(frozen=True)
-class Auth:
+class Auth(BaseModel):
     user: str
-    password: str = field(repr=False)
+    password: SecretStr
 
     def __iter__(self) -> Iterator[str]:
-        yield from astuple(self)
+        yield self.user
+        yield self.password.get_secret_value()
 
 
-@dataclass(frozen=True)
-class ConnParams:
+class ConnParams(BaseModel):
     protocol: str
     host: str
-    port: int | str
+    port: int = Field(gt=0, le=65535)
 
     @property
     def uri(self) -> str:
@@ -27,20 +30,26 @@ class ConnParams:
 
     @classmethod
     def from_uri(cls, uri: str) -> Self:
-        if not (matched := uri_pattern.match(uri)):
-            raise ValueError(f'Wrong URI format provided. Expected: {uri_pattern.pattern}, but got {uri}')
-        return cls(**matched.groupdict())
+        parsed = urlsplit(uri)
+        try:
+            return cls(protocol=parsed.scheme, host=parsed.hostname, port=parsed.port)
+        except ValidationError as ve:
+             raise ValidationError(f'Wrong URI format provided. Expected: protocol, host and port; but got {uri}') from ve
 
 
-@dataclass(frozen=True)
-class DBConf:
+class Repo(BaseModel):
+    id: Annotated[str, BeforeValidator(slugify)]
+    descr: str
+
+
+class DBConf(BaseModel):
     conn_params: ConnParams
     auth: Auth
-    repo: str
+    repo: Repo
 
     @property
     def endpoint(self) -> str:
-        return f'{self.conn_params.uri}/repositories/{self.repo}'
+        return f'{self.conn_params.uri}/repositories/{self.repo.id}'
 
     @property
     def query_endpoint(self) -> str:
@@ -50,11 +59,13 @@ class DBConf:
     def update_endpoint(self) -> str:
         return f'{self.endpoint}/statements'
 
-# DBConf(
-#         auth=Auth(
-#             user=os.environ['TEST_DB_USER'],
-#             password=os.environ['TEST_DB_PASSWORD'],
-#         ),
-#         conn_params=ConnectionParameters.from_uri('http://localhost:7020'),
-#         repo='mozg-test',
-#     )
+# db = DBConf(
+#     auth=Auth(
+#         user='user',#os.environ['TEST_DB_USER'],
+#         password='password',#os.environ['TEST_DB_PASSWORD'],
+#     ),
+#     conn_params=ConnParams.from_uri('http://localhost:7020'),
+#     repo=Repo(id='repo_name', descr='Repo Description'),
+# )
+
+# print(db)
