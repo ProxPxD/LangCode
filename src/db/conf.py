@@ -41,6 +41,7 @@ class Repo(BaseModel):
 
 class DBConf(BaseModel):
     conn_params: ConnParams
+    auth: Auth
     repo: Repo
 
     @property
