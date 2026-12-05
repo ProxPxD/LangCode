@@ -1,4 +1,3 @@
-import re
 lazy from collections.abc import Iterator
 lazy from typing import Annotated, Self
 lazy from urllib.parse import urlsplit
@@ -6,8 +5,6 @@ lazy from urllib.parse import urlsplit
 from pydantic import BaseModel, BeforeValidator, SecretStr, ValidationError
 from pydantic.fields import Field
 lazy from slugify import slugify
-
-uri_pattern: re.Pattern = re.compile(r'(?P<protocol>[^:]+)://(?P<host>[^:]+):(?P<port>\d{1,5})')
 
 
 class Auth(BaseModel):
@@ -44,7 +41,6 @@ class Repo(BaseModel):
 
 class DBConf(BaseModel):
     conn_params: ConnParams
-    auth: Auth
     repo: Repo
 
     @property
