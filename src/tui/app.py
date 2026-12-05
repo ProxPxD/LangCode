@@ -56,11 +56,11 @@ class Tui(App):
         instr: Instr = self.processor.parse_instr(command)
         output: RenderableType | None = self.processor.format_save(instr)
         try:
-            match instr, output:
-                case Instr(help=True), _: self.terminal.print(output)
-                case Instr(cmd=Cmd.CLEAR), _: self.terminal.clear()
-                case Instr(cmd=Cmd.EXIT), _: self.exit()
-                case Instr(error=ArgumentError() as error), _: self.terminal.print(error.message)
+            match instr:
+                case Instr(help=True): self.terminal.print(output)
+                case Instr(cmd=Cmd.CLEAR): self.terminal.clear()
+                case Instr(cmd=Cmd.EXIT): self.exit()
+                case Instr(error=ArgumentError() as error): self.terminal.print(error.message)
                 case _: raise NotImplementedError
         finally:
             logger.debug(f'Finished handling: {command}')

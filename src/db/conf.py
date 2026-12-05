@@ -1,7 +1,7 @@
 import re
-from collections.abc import Iterator
 from dataclasses import astuple, dataclass, field
-from typing import Self
+lazy from collections.abc import Iterator
+lazy from typing import Self
 
 uri_pattern: re.Pattern = re.compile(r'(?P<protocol>[^:]+)://(?P<host>[^:]+):(?P<port>\d{1,5})')
 
@@ -16,7 +16,7 @@ class Auth:
 
 
 @dataclass(frozen=True)
-class ConnectionParameters:
+class ConnParams:
     protocol: str
     host: str
     port: int | str
@@ -34,7 +34,7 @@ class ConnectionParameters:
 
 @dataclass(frozen=True)
 class DBConf:
-    conn_params: ConnectionParameters
+    conn_params: ConnParams
     auth: Auth
     repo: str
 
