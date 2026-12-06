@@ -18,6 +18,7 @@ dependencies = [
     "pydash>=8.1.0",
     "python-slugify>=9.2.0",
     "pyyaml>=6.0.3",
+    "rdflib[graphdb]>=7.5.0",
     "returns>=0.30.0",
     "sparqlwrapper>=2.0.0",
     "textual>=8.2.8",
