@@ -49,7 +49,9 @@ class AppSettings:
         match env:
             case EnvName.LC_CONF_DIR:
                 resolved = platformdirs.user_config_path('langcode')
-            case EnvName.LC_APP_CONF_FILE | EnvName.LC_LANG_CONF_DIR:
+            case EnvName.LC_LANG_CONF_DIR:
+                resolved = self.get(EnvName.LC_CONF_DIR, Path) / 'langs'
+            case EnvName.LC_APP_CONF_FILE:
                 resolved = self.get(EnvName.LC_CONF_DIR, Path) / 'app.conf'
             case _: raise ValueError(f'Cannot resolve {env}')
         return self._cast(resolved, cast)
