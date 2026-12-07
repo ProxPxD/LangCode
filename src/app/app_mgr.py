@@ -6,7 +6,7 @@ lazy from conf.loading import Loader, LoaderKind, LoaderProvider
 lazy from input.instr import Instr
 lazy from tui import Tui
 
-from .formatter import Formatter
+lazy from .formatter import Formatter
 lazy from .instr_evaler import InstrEvaler
 lazy from .processor import Processor
 
@@ -34,7 +34,7 @@ class AppMgr:
             self._processor = Processor(
                 instr_parser=self.instr_parser,
                 instr_evaler=self.evaler,
-                formatter=Formatter(parser_tree=self.instr_parser.parser_tree)
+                formatter=Formatter(parser_tree=self.instr_parser.parser_tree),
             )
         return self._processor
 
@@ -45,8 +45,8 @@ class AppMgr:
                 processor=Processor(
                     instr_parser=(tui_instr_parser := InstrParser(is_tui=True)),
                     instr_evaler=self.evaler,
-                    formatter=Formatter(parser_tree=tui_instr_parser.parser_tree)
-                )
+                    formatter=Formatter(parser_tree=tui_instr_parser.parser_tree),
+                ),
             )
         return self._tui
 

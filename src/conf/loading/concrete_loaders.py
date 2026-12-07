@@ -1,5 +1,7 @@
 from enum import StrEnum, auto
 lazy import json
+lazy import tomllib
+lazy from configparser import ConfigParser
 
 lazy import pydash as _
 lazy import yaml
@@ -12,11 +14,15 @@ class LoaderKind(StrEnum):
     ALL = auto()
     YAML = auto()
     JSON = auto()
+    TOML = auto()
+    INI = auto()
 
-
+# ruff: noqa: PLW0108
 FILE_LOADERS = {
     LoaderKind.YAML: FileLoader(lambda f: yaml.safe_load(f), ('.yaml', '.yml')),
     LoaderKind.JSON: FileLoader(lambda f: json.load(f), '.json'),
+    LoaderKind.TOML: FileLoader(lambda f: tomllib.load(f), '.toml'),
+    LoaderKind.INI: FileLoader(lambda f: ConfigParser().read(str(f)), '.ini'),
 }
 
 
