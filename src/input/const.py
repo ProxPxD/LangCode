@@ -6,6 +6,7 @@ from shared.enums import IKebabCaseStrEnum
 
 
 class Cmd(IKebabCaseStrEnum):
+    INIT = auto()
     TUI = auto()
     LOAD = auto()
     EXIT = auto()

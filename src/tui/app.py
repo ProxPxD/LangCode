@@ -8,8 +8,8 @@ from textual.widgets import Input
 from textual_widgets import VerticalSplitter
 lazy from rich.console import RenderableType
 
-from app.processor import Processor
 from input import Cmd
+lazy from app.processor import Processor
 lazy from input import Instr
 
 from . import css

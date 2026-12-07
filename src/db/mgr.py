@@ -42,3 +42,5 @@ class DBMgr:
         if repo := self.get_repo_safe(repo_conf):
             return repo
         return self.create_repo(repo_conf)
+
+    def init(self)

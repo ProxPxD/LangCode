@@ -1,3 +1,4 @@
+from ast import ParamSpec
 from dataclasses import dataclass, field
 from enum import StrEnum, auto
 lazy from collections.abc import Callable, Sequence
@@ -69,12 +70,15 @@ CLI = ParserSpec(
         ParserSpec(
             name=Cmd.EXIT,
             aliases=(Cmd.QUIT,),
-            disable_for=ParserMode.CLI
+            disable_for=ParserMode.CLI,
         ),
         ParserSpec(
             name=Cmd.CLEAR,
-            disable_for=ParserMode.CLI
-        )
+            disable_for=ParserMode.CLI,
+        ),
+        ParamSpec(
+            name=Cmd.INIT,
+        ),
     ),
 )
 
@@ -98,5 +102,5 @@ __all__ = [  # pyright: ignore[reportUnsupportedDunderAll]  # noqa: PLE0604
     ArgSpec.__name__,
     SubsKwargsSpec.__name__,
     ParserSpec.__name__,
-    UNSET.__name__
+    UNSET.__name__,
 ]
