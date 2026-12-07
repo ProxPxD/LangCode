@@ -41,6 +41,7 @@ bad-argument-type = "warn"
 [tool.basedpyright]
 baselineFile = ""
 allowedUntypedLibraries = ["funcy"]
+extraPaths = ['src']
 deprecateTypingAliases = false
 reportMissingTypeStubs = false
 reportUnknownVariableType = false
