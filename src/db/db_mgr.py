@@ -1,9 +1,14 @@
 
+
+from functools import cache, lru_cache
+
+lazy from funcy import ignore, silent
 lazy from rdflib.contrib.rdf4j.client import RDF4JClient, Repository
+lazy from rdflib.contrib.rdf4j.exceptions import RepositoryAlreadyExistsError
 
 from src.db.kinds import DBKind
 
-lazy from .conf import Repo
+lazy from .conf import RepoConf
 lazy from .specifiers import DBSpecifier
 
 _INIT_TOKEN = sentinel('_INIT_TOKEN')
@@ -19,7 +24,24 @@ class DBMgr:
         self.client: RDF4JClient = client
         self.specifier: type[DBSpecifier] = specifier
 
-    def create_repo(self, repo: Repo) -> Repository:
-        data = self.specifier.prepare_create_repo_data(repo)
-        return self.client.repositories.create(repo.id, data)
+    def create_repo(self, repo_conf: RepoConf) -> Repository:
+        data = self.specifier.prepare_create_repo_data(repo_conf)
+        return self.client.repositories.create(repo_conf.id, data)
 
+    @lru_cache(maxsize=1)
+    def get_repo(self, repo_conf: RepoConf) -> Repository:
+        return self.client.repositories.get(repo_conf.id)
+
+    def get_repo_safe(self, repo_conf: RepoConf) -> Repository | None:
+        try:
+            return self.get_repo(repo_conf)
+        except RepositoryAlreadyExistsError:
+            return None
+
+    def is_repo_created(self, repo_conf: RepoConf) -> bool:
+        return bool(self.get_repo_safe(repo_conf))
+
+    def ensure_repo_created(self, repo_conf: RepoConf) -> Repository:
+        if repo := self.get_repo_safe(repo_conf):
+            return repo
+        return self.create_repo(repo_conf)

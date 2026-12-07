@@ -1,11 +1,11 @@
-lazy from src.db.conf import Repo
+lazy from src.db.conf import RepoConf
 
 lazy from .const import Queries
 
 
 class GraphDBSpecifier:
     @classmethod
-    def prepare_create_repo_data(cls, repo: Repo) -> str:
+    def prepare_create_repo_data(cls, repo: RepoConf) -> str:
         return Queries.CREATE_REPO.format(
             id=repo.id,
             label=repo.label,
