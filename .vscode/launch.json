@@ -29,6 +29,18 @@
             "console": "integratedTerminal",
             "envFile": "${workspaceFolder}/.env",
             "justMyCode": false
-        }
+        },
+         {
+            "name": "DB playground",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.db.playground",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}/.env",
+            "justMyCode": false
+         }
+
+
     ]
 }

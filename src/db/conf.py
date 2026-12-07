@@ -11,9 +11,11 @@ class Auth(BaseModel):
     user: str
     password: SecretStr
 
+    def as_tuple(self) -> tuple[str, str]:
+        return (self.user, self.password.get_secret_value())
+
     def __iter__(self) -> Iterator[str]:
-        yield self.user
-        yield self.password.get_secret_value()
+        yield from self.as_tuple()
 
 
 class ConnParams(BaseModel):
@@ -36,7 +38,8 @@ class ConnParams(BaseModel):
 
 class Repo(BaseModel):
     id: Annotated[str, BeforeValidator(slugify)]
-    descr: str
+    label: str = ''
+    read_only: bool = False
 
 
 class DBConf(BaseModel):
@@ -56,13 +59,3 @@ class DBConf(BaseModel):
     def update_endpoint(self) -> str:
         return f'{self.endpoint}/statements'
 
-# db = DBConf(
-#     auth=Auth(
-#         user='user',#os.environ['TEST_DB_USER'],
-#         password='password',#os.environ['TEST_DB_PASSWORD'],
-#     ),
-#     conn_params=ConnParams.from_uri('http://localhost:7020'),
-#     repo=Repo(id='repo_name', descr='Repo Description'),
-# )
-
-# print(db)

@@ -1,0 +1,1 @@
+from .specifier import GraphDBSpecifier
