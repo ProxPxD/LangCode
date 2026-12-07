@@ -1,8 +1,5 @@
+from functools import lru_cache
 
-
-from functools import cache, lru_cache
-
-lazy from funcy import ignore, silent
 lazy from rdflib.contrib.rdf4j.client import RDF4JClient, Repository
 lazy from rdflib.contrib.rdf4j.exceptions import RepositoryAlreadyExistsError
 

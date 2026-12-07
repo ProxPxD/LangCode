@@ -1,7 +1,7 @@
 
 from db.conf import Auth, ConnParams, DBConf, RepoConf
-from db.db_mgr import DBMgr
-from src.db.kinds import DBKind
+from db.mgr import DBMgr
+from db.kinds import DBKind
 
 db_conf = DBConf(
     auth=Auth(

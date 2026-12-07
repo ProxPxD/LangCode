@@ -4,6 +4,7 @@ import logging
 import sys
 
 from shared.logs import conf_logs
+from src.shared.settings import AppSettings
 lazy from app.app_mgr import AppMgr
 
 
@@ -11,7 +12,8 @@ def main() -> None:
     conf_logs()
     logger = logging.getLogger(__name__)
     try:
-        app_mgr = AppMgr()
+        settings = AppSettings()
+        app_mgr = AppMgr(settings=settings)
         app_mgr.run()
     except Exception as e:
         logger.debug(f'Exiting app: {e}')

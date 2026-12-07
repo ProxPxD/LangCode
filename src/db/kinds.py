@@ -4,7 +4,7 @@ lazy from rdflib.contrib.graphdb.client import GraphDBClient
 lazy from rdflib.contrib.rdf4j.client import RDF4JClient
 
 lazy from .conf import DBConf
-lazy from .db_mgr import _INIT_TOKEN, DBMgr
+lazy from .mgr import _INIT_TOKEN, DBMgr
 lazy from .specifiers.graphdb.specifier import GraphDBSpecifier
 lazy from .specifiers.protocol import DBSpecifier
 

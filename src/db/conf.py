@@ -6,6 +6,9 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, SecretStr, Validati
 from pydantic.fields import Field
 lazy from slugify import slugify
 
+lazy from shared.envs import Env
+lazy from shared.settings import AppSettings
+
 
 class Auth(BaseModel):
     user: str
@@ -46,7 +49,6 @@ class RepoConf(BaseModel):
 class DBConf(BaseModel):
     conn_params: ConnParams
     auth: Auth
-    repo: RepoConf
 
     @property
     def endpoint(self) -> str:
@@ -59,4 +61,14 @@ class DBConf(BaseModel):
     @property
     def update_endpoint(self) -> str:
         return f'{self.endpoint}/statements'
+
+    @classmethod
+    def from_settings(cls, settings: AppSettings) -> Self:
+        return cls(
+            conn_params=ConnParams.from_uri(settings.get(Env.LC_DB_URI)),
+            auth=Auth(
+                user=settings.get(Env.LC_DB_USER),
+                password=settings.get(Env.LC_DB_PASSWORD),
+            ),
+        )
 

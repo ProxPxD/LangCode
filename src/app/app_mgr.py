@@ -3,7 +3,10 @@ import sys
 
 from input import Cmd, InstrParser
 lazy from conf.loading import Loader, LoaderKind, LoaderProvider
+lazy from db.conf import DBConf
+lazy from db.kinds import DBKind
 lazy from input.instr import Instr
+lazy from shared.settings import AppSettings
 lazy from tui import Tui
 
 lazy from .formatter import Formatter
@@ -14,7 +17,8 @@ logger = logging.getLogger(__name__)
 
 
 class AppMgr:
-    def __init__(self, *, log = None) -> None:
+    def __init__(self, *, settings: AppSettings) -> None:
+        self.settings = settings
         self.instr_parser = InstrParser(is_tui=False)
         self._processor: Processor | None
         self._evaler: InstrEvaler | None = None
@@ -25,7 +29,7 @@ class AppMgr:
     @property
     def evaler(self) -> InstrEvaler:
         if self._evaler is None:
-            self._evaler = InstrEvaler()
+            self._evaler = InstrEvaler(db_mgr=DBKind.GraphDB(conf=DBConf.from_settings(self.settings)))
         return self._evaler
 
     @property
