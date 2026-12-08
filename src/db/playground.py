@@ -1,7 +1,7 @@
-
-from db.conf import Auth, ConnParams, DBConf, RepoConf
-from db.mgr import DBMgr
+from db.conf import Auth, ConnParams, DBConf
 from db.kinds import DBKind
+from db.mgr import DBMgr
+from db.repo_conf import RepoConf
 
 db_conf = DBConf(
     auth=Auth(
@@ -9,8 +9,9 @@ db_conf = DBConf(
         password='', #os.environ['TEST_DB_PASSWORD'],
     ),
     conn_params=ConnParams.from_uri('http://localhost:7020'),
-    repo=RepoConf(id='test_repo_name', label='Repo Description'),
 )
 
 db_mgr: DBMgr = DBKind.GraphDB(db_conf)
-repo = db_mgr.ensure_repo_created(db_conf.repo)
+repo = db_mgr.ensure_repo_created(RepoConf(id='test-repo'))
+
+pass

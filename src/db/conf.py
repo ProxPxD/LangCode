@@ -1,10 +1,9 @@
 lazy from collections.abc import Iterator
-lazy from typing import Annotated, Self
+lazy from typing import Self
 lazy from urllib.parse import urlsplit
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, SecretStr, ValidationError
+from pydantic import BaseModel, SecretStr, ValidationError
 from pydantic.fields import Field
-lazy from slugify import slugify
 
 lazy from shared.envs import Env
 lazy from shared.settings import AppSettings
@@ -38,13 +37,6 @@ class ConnParams(BaseModel):
         except ValidationError as ve:
              raise ValidationError(f'Wrong URI format provided. Expected: protocol, host and port; but got {uri}') from ve
 
-
-class RepoConf(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    id: Annotated[str, BeforeValidator(slugify)]
-    label: str = ''
-    read_only: bool = False
 
 class DBConf(BaseModel):
     conn_params: ConnParams

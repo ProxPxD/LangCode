@@ -1,5 +1,7 @@
 from enum import StrEnum, auto
 
+lazy from shared.settings import AppSettings, Cast
+
 
 class Env(StrEnum):
     # Paths
@@ -10,4 +12,7 @@ class Env(StrEnum):
     LC_DB_USER = auto()
     LC_DB_PASSWORD = auto()
     LC_DB_URI = auto()
-    LC_
+
+    def resolve[T](self, cast: Cast[T] = None, settings: AppSettings = None) -> T:
+        settings = settings or AppSettings()
+        return settings.get(self, cast)  # pyright: ignore[reportReturnType]

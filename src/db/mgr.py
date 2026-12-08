@@ -1,11 +1,11 @@
 from functools import lru_cache
 
 lazy from rdflib.contrib.rdf4j.client import RDF4JClient, Repository
-lazy from rdflib.contrib.rdf4j.exceptions import RepositoryAlreadyExistsError
+lazy from rdflib.contrib.rdf4j.exceptions import RepositoryAlreadyExistsError, RepositoryNotFoundError
 
-from src.db.kinds import DBKind
+lazy from db.kinds import DBKind
+lazy from db.repo_conf import RepoConf
 
-lazy from .conf import RepoConf
 lazy from .specifiers import DBSpecifier
 
 _INIT_TOKEN = sentinel('_INIT_TOKEN')
@@ -32,7 +32,7 @@ class DBMgr:
     def get_repo_safe(self, repo_conf: RepoConf) -> Repository | None:
         try:
             return self.get_repo(repo_conf)
-        except RepositoryAlreadyExistsError:
+        except (RepositoryAlreadyExistsError, RepositoryNotFoundError):
             return None
 
     def is_repo_created(self, repo_conf: RepoConf) -> bool:
@@ -43,4 +43,5 @@ class DBMgr:
             return repo
         return self.create_repo(repo_conf)
 
-    def init(self)
+    def init(self) -> None:
+        ...
