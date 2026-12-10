@@ -3,7 +3,7 @@ lazy from .schemas.canonical import CanonicalSpec, CLang, CMeta
 lazy from .schemas.input import IMeta, InputSpec, IProj
 
 
-class LangSpecNormalizer:
+class ProjSpecNormalizer:
     def __init__(self) -> None:
         pass
 
