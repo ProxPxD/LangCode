@@ -1,6 +1,6 @@
-from conf.lang.norm_context import NormContext
-from conf.lang.schemas.canonical import CMeta, CanonicalSpec, CLang
-from conf.lang.schemas.input import ILang, IMeta, InputSpec
+lazy from .norm_context import NormContext
+lazy from .schemas.canonical import CanonicalSpec, CLang, CMeta
+lazy from .schemas.input import IMeta, InputSpec, IProj
 
 
 class LangSpecNormalizer:
@@ -17,7 +17,7 @@ class LangSpecNormalizer:
             for filename, lang_spec in spec.root.items()
         ])
 
-    def _norm_proj(self, spec: ILang, ctx: NormContext) -> CLang:
+    def _norm_proj(self, spec: IProj, ctx: NormContext) -> CLang:
         return CLang(
             meta=self._norm_meta(spec.meta, ctx),
         )

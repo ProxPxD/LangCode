@@ -18,5 +18,10 @@ class Keyword(AliasChoices):
 
 
 class Meta:
-    PROJ_NAME = Keyword(C.PROJ_NAME)
-    LANG_NAME = Keyword(C.LANG_NAME)
+    PROJ = Keyword(C.PROJ)
+    LANG = Keyword(C.LANG)
+
+class Structant:
+    SOURCE = Keyword(C.SOURCE, C.SRC, C.ARG, C.PARAMS, C.PARAM, C.ARGS)
+    OBJECT = Keyword(C.OBJECT, C.OBJ, C.DEF, C.DEFINE)
+    TARGET = Keyword(C.TARGET, C.TRG, C.RES, C.RESULT, C.RETURN)

@@ -11,7 +11,7 @@ lazy import funcy as f
 logger = logging.getLogger(__name__)
 
 class IKeyAutoExpansion(BaseModel):
-    expansion_seps = frozenset({'_', '.'})
+    expansion_seps = frozenset({'_', '.', '-'})
     _regex_seps = f"[({re.escape(''.join(expansion_seps))})]
 
     _seps_regex = re.compile(_regex_seps)

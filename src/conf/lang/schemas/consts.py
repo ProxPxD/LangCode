@@ -2,8 +2,29 @@ from enum import StrEnum, auto
 
 
 class Const(StrEnum):
-    PROJ_NAME = auto()
-    LANG_NAME = auto()
+    PROJ = auto()
+    LANG = auto()
+
+    # Structant
+    STRUCTANT = auto()
+    ## source
+    SOURCE = auto()
+    SRC = auto()
+    ARGS = auto()
+    ARG = auto()
+    PARAM = auto()
+    PARAMS = auto()
+    # object
+    OBJECT = auto()
+    OBJ = auto()
+    DEF = auto()
+    DEFINE = auto()
+    # target
+    TARGET = auto()
+    TRG = auto()
+    RES = auto()
+    RETURN = auto()
+    RESULT = auto()
 C = Const
 
 
