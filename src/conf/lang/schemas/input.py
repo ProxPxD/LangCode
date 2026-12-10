@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, RootModel
 
-from .key_expandor_mixin import IKeyAutoExpansion
+from .key_autoexpansion import IKeyAutoExpansion
 
 
 class IMetaProj(IKeyAutoExpansion, BaseModel):
