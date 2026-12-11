@@ -1,5 +1,5 @@
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel
+from pydantic import MISSING, BaseModel, ConfigDict, Field, RootModel
 
 model_config = ConfigDict(
     extra='forbid',
@@ -14,38 +14,39 @@ class CMetaProj(BaseModel):
 
 class CMetaLang(BaseModel):
     name: str | None = Field()
-    descr: str | None= Field()
+    descr: str | None = Field()
 
 class CMeta(BaseModel):
     model_config = ConfigDict(extra='allow')
 
     proj: CMetaProj = Field(default_factory=CMetaProj)
-    lang: CMetaLang = Field(default_factory=CMetaLang)
+    lang: CMetaLang | MISSING = Field(default_factory=MISSING)
 
 # END Meta
 # BEG Structant
 
-class ISource(BaseModel):
+class CSource(BaseModel):
     ...
 
-class IObject(BaseModel):
+class CObject(BaseModel):
     ...
 
-class ITarget(BaseModel):
+class CTarget(BaseModel):
     ...
 
-class CStructant(BaseModel):
+class CEme(BaseModel):
     model_config = ConfigDict(extra='allow')
-    source: ISource | None
-    object: IObject | None
-    target: ITarget | None
+
+    source: CSource | MISSING | None = Field(default=MISSING)
+    object: CObject | MISSING | None = Field(default=MISSING)
+    target: CTarget | MISSING | None = Field(default=MISSING)
 
 
 # END Structant
 # BEG Top
 class CProj(BaseModel):
     meta: CMeta
-    structants: list[CStructant]
+    emes: list[CEme]
 
 class CanonicalSpec(RootModel[list[CProj]]):
     model_config = model_config
