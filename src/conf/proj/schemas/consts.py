@@ -22,6 +22,7 @@ class Const(StrEnum):
     # target
     TARGET = auto()
     TRG = auto()
+    OUT = auto()
     RES = auto()
     RETURN = auto()
     RESULT = auto()
