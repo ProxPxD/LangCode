@@ -43,10 +43,10 @@ class CStructant(BaseModel):
 
 # END Structant
 # BEG Top
-class CLang(BaseModel):
+class CProj(BaseModel):
     meta: CMeta
     structants: list[CStructant]
 
-class CanonicalSpec(RootModel[list[CLang]]):
+class CanonicalSpec(RootModel[list[CProj]]):
     model_config = model_config
 # END Top

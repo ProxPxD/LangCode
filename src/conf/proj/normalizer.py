@@ -1,5 +1,5 @@
 lazy from .norm_context import NormContext
-lazy from .schemas.canonical import CanonicalSpec, CLang, CMeta
+lazy from .schemas.canonical import CanonicalSpec, CMeta, CProj
 lazy from .schemas.input import IMeta, InputSpec, IProj
 
 
@@ -17,8 +17,8 @@ class ProjSpecNormalizer:
             for filename, lang_spec in spec.root.items()
         ])
 
-    def _norm_proj(self, spec: IProj, ctx: NormContext) -> CLang:
-        return CLang(
+    def _norm_proj(self, spec: IProj, ctx: NormContext) -> CProj:
+        return CProj(
             meta=self._norm_meta(spec.meta, ctx),
         )
 
