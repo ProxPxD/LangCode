@@ -1,0 +1,33 @@
+# source
+- case: unary direct cond
+  source: noun
+  normed:
+    arg: [noun]
+
+- case: spec arg names (and order)
+  source:
+    args: [word, ending]
+
+- case: number
+  source: 2
+  normed:
+
+- case: named list
+  source:
+    - word: [noun, stem]
+    - ending: [suffix]
+
+- case: unary spec
+  source:
+    word: verb
+  normed:
+    word: [verb]
+- case:
+  source:
+    '*words': [noun]
+
+
+- case: '*args'
+  source:
+    args: ['*words']
+    words: ...
