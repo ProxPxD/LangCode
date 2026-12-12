@@ -3,7 +3,8 @@ from itertools import chain, repeat
 import funcy as f
 import pydantic
 from pydantic import MISSING
-lazy from pydash import chain as c
+lazy from pydash import chain as c, py_
+import pydash
 lazy from toolz import valmap
 
 from .schemas.consts import C
@@ -97,7 +98,7 @@ class ProjSpecNormalizer:
                     **valmap(to_list, f.join(dictlist)),
                 )
             case ISource():
-                kwargs = spec.model_extra if spec.model_extra not in {MISSING, None} else {}
+                kwargs: dict = spec.model_extra if spec.model_extra not in {MISSING, None} else {}  # pyright: ignore[reportAssignmentType]
                 spec_names = to_list(spec.names) if spec.names not in {MISSING, None} else list(kwargs)
                 return CSource(
                     names=spec_names,
