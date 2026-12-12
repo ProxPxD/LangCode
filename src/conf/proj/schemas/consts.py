@@ -14,6 +14,8 @@ class Const(StrEnum):
     ARG = auto()
     PARAM = auto()
     PARAMS = auto()
+    NAME = auto()
+    NAMES = auto()
     # object
     OBJECT = auto()
     OBJ = auto()

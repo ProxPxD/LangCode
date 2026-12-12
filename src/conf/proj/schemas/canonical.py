@@ -1,6 +1,8 @@
 
 from pydantic import MISSING, BaseModel, ConfigDict, Field, RootModel
 
+from conf.proj.schemas.types import ADict
+
 model_config = ConfigDict(
     extra='forbid',
     strict=True,
@@ -26,7 +28,10 @@ class CMeta(BaseModel):
 # BEG Structant
 
 class CSource(BaseModel):
-    ...
+    model_config = ConfigDict(extra='allow')
+
+    names: list[str]
+    __pydantic_extra__: ADict[list[str]] = Field(init=False)
 
 class CObject(BaseModel):
     ...

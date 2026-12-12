@@ -1,10 +1,20 @@
 from itertools import chain, repeat
 
+import funcy as f
+import pydantic
 from pydantic import MISSING
+lazy from pydash import chain as c
+lazy from toolz import valmap
 
+from .schemas.consts import C
+from .schemas.types import is_dictlist
 lazy from .norm_context import NormContext
 lazy from .schemas.canonical import CanonicalSpec, CEme, CMeta, CMetaLang, CMetaProj, CObject, CProj, CSource, CTarget
-lazy from .schemas.input import IEme, IMeta, IMetaLang, IMetaProj, ISource, InputSpec, IObject, IProj, ITarget
+lazy from .schemas.input import IEme, IEmeSourceType, IMeta, IMetaLang, IMetaProj, ISource, InputSpec, IObject, IProj, ITarget
+
+
+def to_list(val) -> list[str]:
+    return [val] if isinstance(val, str) else list(val)
 
 
 class ProjSpecNormalizer:
@@ -76,10 +86,25 @@ class ProjSpecNormalizer:
                     target=self._norm_target(spec.target, ctx),
                 )
 
-    def _norm_source(self, spec: ISource | MISSING | None, ctx: NormContext) -> CSource:
-        return CSource(
+    def _norm_source(self, spec: IEmeSourceType, _ctx: NormContext) -> CSource | MISSING:
+        match spec:
+            case pydantic.MISSING | None: return MISSING
+            case str() as feature: return CSource(names=[C.ARG], *{C.ARG: [feature]})
+            case [str(), *_] as features: return CSource(names=[C.ARG], *{C.ARG: features})
+            case list() as dictlist if is_dictlist(dictlist):
+                return CSource(
+                    names=[*list(subdict) for subdict in dictlist],
+                    **valmap(to_list, f.join(dictlist)),
+                )
+            case ISource():
+                kwargs = spec.model_extra if spec.model_extra not in {MISSING, None} else {}
+                spec_names = to_list(spec.names) if spec.names not in {MISSING, None} else list(kwargs)
+                return CSource(
+                    names=spec_names,
+                    **valmap(to_list, kwargs),
+                )
+            case _: raise ValueError('Impossible')
 
-        )
     def _norm_object(self, spec: IObject | MISSING | None, ctx: NormContext) -> CObject:
         return CObject(
 

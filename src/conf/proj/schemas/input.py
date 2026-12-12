@@ -1,4 +1,4 @@
-from pydantic import MISSING, BaseModel, ConfigDict, Field, RootModel
+from pydantic import MISSING, BaseModel, ConfigDict, Field, RootModel, field_validator
 
 from . import keywords
 from .key_autoexpansion import IKeyAutoExpansion
@@ -30,27 +30,44 @@ class IMeta(IKeyAutoExpansion, BaseModel):
 class ISource(IKeyAutoExpansion, BaseModel):
     model_config = ConfigDict(extra='allow')
 
+    names: str | list[str] | MISSING = Field(validation_alias=keywords.Source.NAMES)
+    __pydantic_extra__: ADict[str | list[str] | None] = Field(init=False)
+
 class IObject(IKeyAutoExpansion, BaseModel):
     model_config = ConfigDict(extra='allow')
 
 class ITarget(IKeyAutoExpansion, BaseModel):
     model_config = ConfigDict(extra='allow')
 
+type IEmeSourceType = ISource | str | list[str | ADict[str | list[str]]] | MISSING | None
+type IEmeObjectType = IObject | MISSING | None
+type IEmeTargetType = ITarget | MISSING | None
 class IEme(IKeyAutoExpansion, BaseModel):
     model_config = ConfigDict(extra='allow')
 
-    source: ISource | MISSING | None = Field(
+    source: IEmeSourceType = Field(
         validation_alias=keywords.Structant.SOURCE,
         default=MISSING,
     )
-    object: IObject | MISSING | None = Field(
+    object: IEmeObjectType = Field(
         validation_alias=keywords.Structant.OBJECT,
         default=MISSING,
     )
-    target: ITarget | MISSING | None = Field(
+    target: IEmeTargetType = Field(
         validation_alias=keywords.Structant.TARGET,
         default=MISSING,
     )
+
+    @field_validator('source', mode='after')
+    @classmethod
+    def validate_source(cls, source: IEmeSourceType) -> IEmeSourceType:
+        match source:
+            case []: raise ValueError('Source list cannot be empty! Leave the field empty if no source needed!')
+            case [dict(), *_] if any(len(subdict) != 1 for subdict in source):
+                raise ValueError('Immediate named source args list has to contain one name for every element!')
+        return source
+
+
 
 # TODO: Add allowing putting a list into IEme
 
