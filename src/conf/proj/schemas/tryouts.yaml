@@ -53,7 +53,10 @@
 - '{consonant>voiced}$'
 - '[^i]({vocalic}){plosive} => {1>front}'  # Replace or change?
 - '[^i]({vocalic}){plosive} => {\1>front}'
-
+- '{consonant}$ => <word.ipa> tu^'  # kot => tukot
+- '{consonant}$ => <\0> tu^'        # kot => kotut
+- '{consonant}$ => tu#'
+- '{consonant}$ => tu@'
 
 - s:
     src:
