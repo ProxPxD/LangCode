@@ -1,3 +1,75 @@
+# TARGET
+## Input
+- s:
+    src:
+      word: 'noun & sg'
+    def:
+    trg:
+      pl: true
+      phon:
+        - '[word.phon] [sz]$ => $ɪz'
+        - '[word.phon] {voiced}$ => $z'
+        - '$s'
+## Canonical
+# [<NAME>] <COND>
+#   NAME: Context/Variable to Check
+#   COND: Condition
+# {} -- variable/constant holder
+# .  -- self
+- plural-s:
+    source:
+      word: noun
+    object:
+      ur: z
+      phon:
+        match: word.phon
+        to: .ur
+        cases:
+          - '{voiceless}$ => @voiceless'  # => @voiceless(.ur)
+          - '{sibilant}$ => ɪ^'  # => ɪ^{.ur} / [.ur] ɪ^
+          # Implicit default
+
+
+- match: phon
+  to: ur
+  cases:
+    - 'voiceless => ɪ^{.ur}'
+    - 'voiceless => [.ur] ɪ^'
+    - '[phon] voiceless =>'
+- match: '[phon] {phoneme}$'
+- match: '[phon] .$'
+- target:
+    ur: '{word}{ur}'
+- target:
+    ur: '$.'
+- target:
+    ur: '{word}{ur}'
+
+# ket => këdet / sap => säbap
+- '{vowel|v}{consonant|c} => @front(v)@voiced(c)\0'
+- '{vowel|v}{consonant|c} => {v:front}{c:voiced}\0'
+- '{vowel:v}{consonant:c} => {v>front}{c>voiced}\0'
+- '{consonant}$ => {voiced}'
+- '{consonant>voiced}$'
+- '[^i]({vocalic}){plosive} => {1>front}'  # Replace or change?
+- '[^i]({vocalic}){plosive} => {\1>front}'
+
+
+- s:
+    src:
+      word: 'noun & sg'
+    def:
+      ur: z
+      phon0:
+        - '[word.phon] {voiceless}$ => [.ur] voiceless'
+        - '[word.phon] {sibilant}$ => [.ur] @'
+        - 'z'
+      phon1:
+        - '[word.phon] {sibilant}$ => [.ur] ɪ@'
+    trg:
+      pl: true
+      phon: .form
+
 # source
 - case: unary direct cond
   source: noun
