@@ -53,11 +53,24 @@
 - '{consonant>voiced}$'
 - '[^i]({vocalic}){plosive} => {1>front}'  # Replace or change?
 - '[^i]({vocalic}){plosive} => {\1>front}'
+- '[^i]({vocalic}){plosive} => <1> {front}'
+- '[^i]{vocalic}{plosive} => <vocalic> {front}'
+- '{consonant}$ => tu^\0'
 - '{consonant}$ => <word.ipa> tu^'  # kot => tukot
 - '{consonant}$ => <\0> tu^'        # kot => kotut
 - '{consonant}$ => tu#'
 - '{consonant}$ => tu@'
 
+
+- <CONTEXT> COND => <CONTEXT> *REPL
+- CONTEXT := PATH
+- COND := EXPR({NAME_S_._,_:_>}, *, +, [], ?, (), {N:M}, $, ^)
+- REPL := EXPR({(\)NAME_S_._,_>}, {N:M}, $, ^)
+- NAME_S := <\0>
+- SPEC:
+  .: Curr Eme
+  '@': The only argument
+  _: The match
 - s:
     src:
       word: 'noun & sg'
@@ -72,6 +85,24 @@
     trg:
       pl: true
       phon: .form
+
+# Canonical
+- name: o-interfix
+  source: {w1: stem, w2: stem}
+  locals:
+    w1-stem: w1.stem  # {w1>stem}
+  object:
+    ur: o
+    phon: '<w2.phon> ^{vowel} => w ; {.ur}'
+  target:
+    ur: '{w1-stem}{.}{w2}'  # [w1, ., w2]
+
+
+- name: dogs
+  def:
+    self:
+      - plural: dog
+
 
 # source
 - case: unary direct cond
@@ -106,3 +137,23 @@
   source:
     args: ['*words']
     words: ...
+
+
+
+# resolve conflicts of desing
+- case: construct/product
+  object:
+  constr:
+  dogs:
+    plural: dog  # results in "dogs"
+
+- case: set
+  dog:
+    plural: true  # results in "dog"
+
+- case: const
+  _:
+    object:
+      feminine: >gato
+      gender: '>feminine'
+      gender: !make
