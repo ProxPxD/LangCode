@@ -18,8 +18,8 @@ class NormContext:
     def unset(self, **kwargs: None) -> NormContext:
         return self.with_(**dict.fromkeys(kwargs.keys(), UNSET))
 
-    def add(self, **kwargs) -> NormContext:
-        to_add_tos = {name: (*getattr(self, name), val) for name, val in kwargs}
+    def add(self, **kwargs: Any) -> NormContext:
+        to_add_tos = {name: (*getattr(self, name), val) for name, val in kwargs.items()}
         return self.replace(**to_add_tos)
 
     def replace(self, **kwargs: Any) -> NormContext:
