@@ -151,6 +151,12 @@
   dog:
     plural: true  # results in "dog"
 
+- cat:
+    ur: gato
+- female-cat:
+    def:
+      feminine: gato
+
 - case: const
   _:
     object:
